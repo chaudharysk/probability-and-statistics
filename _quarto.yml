@@ -1,0 +1,94 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - "assets/**"
+    - "labs/*.ipynb"
+
+lang: en
+
+book:
+  title: "Probability and Statistics"
+  subtitle: "From mathematical foundations to computational practice"
+  author: "Shashikant Chaudhary"
+  date: "2026-11-28"
+  site-url: https://chaudharysk.github.io/probability-and-statistics/
+  repo-url: https://github.com/chaudharysk/probability-and-statistics
+  repo-branch: main
+  repo-actions: [edit, issue]
+  search:
+    location: sidebar
+    type: textbox
+    keyboard-shortcut: ["/"]
+  sidebar:
+    style: docked
+    background: light
+    border: true
+    collapse-level: 2
+  page-navigation: true
+  page-footer:
+    left: "Probability and Statistics · Shashikant Chaudhary"
+    right: "An open online textbook · Built with Quarto"
+    border: true
+  chapters:
+    - index.qmd
+    - part: "I. Foundations of probability"
+      chapters:
+        - chapters/01-probability-spaces.qmd
+        - chapters/02-conditioning.qmd
+        - chapters/03-discrete-variables.qmd
+        - chapters/04-continuous-variables.qmd
+    - part: "II. Dependence and transformations"
+      chapters:
+        - chapters/05-joint-distributions.qmd
+        - chapters/06-random-vectors.qmd
+        - chapters/07-transformations.qmd
+        - chapters/08-generating-functions.qmd
+    - part: "III. From probability to inference"
+      chapters:
+        - chapters/09-convergence.qmd
+        - chapters/10-sampling-simulation.qmd
+        - chapters/11-estimation.qmd
+        - chapters/12-confidence-intervals.qmd
+        - chapters/13-hypothesis-tests.qmd
+    - part: "IV. Learning and stochastic models"
+      chapters:
+        - chapters/14-bayesian-inference.qmd
+        - chapters/15-markov-chains.qmd
+        - chapters/16-regression-classification.qmd
+  appendices:
+    - appendices/formula-reference.qmd
+    - appendices/python-reference.qmd
+    - appendices/practice-labs.qmd
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    html-math-method: mathjax
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    number-sections: true
+    reference-location: margin
+    citation-location: margin
+    code-copy: true
+    code-overflow: wrap
+    css: styles/book.css
+    link-external-newwindow: true
+    smooth-scroll: true
+    fig-responsive: true
+    fontsize: 1.02rem
+    linestretch: 1.65
+    grid:
+      sidebar-width: 280px
+      body-width: 790px
+      margin-width: 260px
+      gutter-width: 1.4rem
+
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false

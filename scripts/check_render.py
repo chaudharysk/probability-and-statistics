@@ -1,0 +1,137 @@
+"""Validate the rendered website before publishing to GitHub Pages."""
+
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+from urllib.parse import unquote, urlsplit
+
+from build_labs import extract_exercises
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BOOK = ROOT / "_book"
+
+
+class Document(HTMLParser):
+    def __init__(self, raw):
+        super().__init__(convert_charrefs=True)
+        self.tags = []
+        self.ids = set()
+        self.feed(raw)
+
+    def handle_starttag(self, tag, pairs):
+        attrs = dict(pairs)
+        self.tags.append((tag, attrs))
+        if attrs.get("id"):
+            self.ids.add(attrs["id"])
+
+    handle_startendtag = handle_starttag
+
+    def select(self, tag=None, **criteria):
+        return [a for t, a in self.tags
+                if (tag is None or tag == t)
+                and all(a.get(key) == value for key, value in criteria.items())]
+
+    def has_class(self, class_name):
+        return any(class_name in a.get("class", "").split() for _, a in self.tags)
+
+
+def main():
+    sources = [ROOT / "index.qmd", *sorted((ROOT / "chapters").glob("*.qmd")),
+               *sorted((ROOT / "appendices").glob("*.qmd"))]
+    pages = {}
+    for src in sources:
+        rel = src.relative_to(ROOT).with_suffix(".html")
+        path = BOOK / rel
+        assert path.is_file(), f"Missing page: {rel}"
+        html = path.read_text(encoding="utf-8")
+        doc = Document(html)
+        pages[path.resolve()] = doc
+        assert "quarto-sidebar" in doc.ids, f"No native book sidebar in {rel}"
+        assert "quarto-search" in doc.ids, f"No search textbox in {rel}"
+        assert "quarto-margin-sidebar" in doc.ids, f"No margin navigation in {rel}"
+        assert doc.has_class("page-navigation"), f"No previous/next navigation in {rel}"
+        assert '"location": "sidebar"' in html and '"type": "textbox"' in html
+        assert "{mermaid}" not in html and "??sec-" not in html, f"Unrendered markup in {rel}"
+        assert not re.search(r"\?{2,}sec-",html), f"Unresolved cross-reference in {rel}"
+        for attr in doc.select("img"):
+            # The plots are accessible as well as visually informative.
+            if "/assets/" in attr.get("src","") or attr.get("src","").startswith("assets/"):
+                assert attr.get("alt"), f"Missing plot alt text: {rel}, {attr}"
+
+        if src.parent.name == "chapters":
+            expected = len(extract_exercises(src))
+            actual = len(doc.select("div", **{
+                "aria-label": "Toggle callout", "aria-expanded": "false",
+                "data-bs-toggle": "collapse",
+            }))
+            assert html.count("Show Solution") == actual == expected, (
+                f"Expected {expected} initially collapsed solutions in {rel}, got {actual}"
+            )
+            assert doc.has_class("margin-aside") and doc.has_class("column-margin"), (
+                f"Missing rendered margin material in {rel}"
+            )
+            assert doc.has_class("math") and "mathjax" in html.lower(), f"Math missing in {rel}"
+            assert doc.has_class("code-copy-button"), f"Code copying missing in {rel}"
+            number = int(src.name[:2])
+            # The active chapter label and the study schedule must agree.
+            assert re.search(
+                r'<a [^>]+class="[^"]*sidebar-link active[^"]*"[^>]*>\s*'
+                r'<span class="menu-text"><span class="chapter-number">'
+                + str(number) + r"</span>", html
+            ), f"Incorrect chapter numbering in {rel}"
+            assert f"../labs/{number:02d}-practice.ipynb" in html
+            assert f"../labs/{number:02d}-solutions.ipynb" in html
+            if "{mermaid}" in src.read_text():
+                assert doc.has_class("mermaid-js"), f"Unrendered diagram in {rel}"
+                assert "mermaid.min.js" in html, f"Missing Mermaid renderer in {rel}"
+        print(f"Verified {rel}")
+
+    search = json.loads((BOOK / "search.json").read_text(encoding="utf-8"))
+    indexed = {urlsplit(item["href"]).path for item in search if item.get("text")}
+    for src in sources:
+        rel = src.relative_to(ROOT).with_suffix(".html").as_posix()
+        assert rel in indexed, f"Page not indexed for search: {rel}"
+
+    # Check all relative page and resource links, including cross-chapter anchors.
+    failures = []
+    for path, doc in pages.items():
+        for tag, attrs in doc.tags:
+            target = attrs.get("href") if tag in ("a", "link") else attrs.get("src")
+            if target is None:
+                continue
+            url = urlsplit(target)
+            if url.scheme or url.netloc:
+                continue
+            path_part = unquote(url.path)
+            if not path_part:
+                # In-page anchors used by Quarto are often managed by JavaScript.
+                continue
+            if path_part.startswith("/probability-and-statistics/"):
+                local = BOOK / path_part.removeprefix("/probability-and-statistics/")
+            elif path_part.startswith("/"):
+                local = BOOK / path_part.lstrip("/")
+            else:
+                local = path.parent / path_part
+            local = local.resolve()
+            if not local.exists():
+                failures.append(f"{path.relative_to(BOOK)} -> {target}")
+            elif local in pages and url.fragment and unquote(url.fragment) not in pages[local].ids:
+                failures.append(f"{path.relative_to(BOOK)} -> missing anchor {target}")
+    if failures:
+        raise AssertionError("Broken relative links:\n"+"\n".join(failures))
+
+    for dirname, glob, count in [("assets","*.png",20),("labs","*.ipynb",32)]:
+        originals = sorted((ROOT / dirname).glob(glob))
+        assert len(originals) == count, f"Wrong source {dirname} count"
+        for original in originals:
+            rendered = BOOK / dirname / original.name
+            assert rendered.read_bytes() == original.read_bytes(), f"Stale or missing resource {rendered}"
+    print(f"PASS: {len(pages)} HTML pages, {len(search)} indexed sections, "
+          "all internal links, 20 figures, 32 notebooks, MathJax, Mermaid, copy buttons, "
+          "chapter navigation, margin notes, and initially collapsed solutions.")
+
+
+if __name__ == "__main__":
+    main()

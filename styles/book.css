@@ -1,0 +1,127 @@
+/* Keep Quarto's native academic layout, navigation, search and callouts. */
+:root {
+  --book-accent: #19636b;
+  --book-rule: #dce4e7;
+}
+
+main.content {
+  font-size: 1rem;
+  line-height: 1.68;
+}
+
+#quarto-sidebar .sidebar-title {
+  font-weight: 650;
+  font-size: 1.14rem;
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+  padding-bottom: .55rem;
+}
+
+#quarto-sidebar .sidebar-item-text {
+  font-size: .89rem;
+  line-height: 1.42;
+}
+
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container {
+  font-weight: 650;
+  padding-top: .35rem;
+}
+
+#quarto-sidebar .sidebar-item-text.active {
+  color: var(--book-accent);
+  font-weight: 650;
+}
+
+main.content h1, main.content h2, main.content h3 {
+  font-weight: 640;
+  letter-spacing: -0.025em;
+}
+
+main.content h1 {
+  line-height: 1.18;
+  margin-bottom: 1.35rem;
+}
+
+main.content h2 {
+  padding-top: .35rem;
+  margin-top: 2.25rem;
+}
+
+main.content h3 {
+  margin-top: 1.6rem;
+}
+
+main.content a:not(.anchorjs-link):not(.btn) {
+  text-underline-offset: .16em;
+}
+
+.column-margin, .margin-caption, .aside {
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.column-margin {
+  border-left: 2px solid var(--book-rule);
+  padding-left: .85rem;
+}
+
+div.callout {
+  margin-top: 1.05rem;
+  margin-bottom: 1.25rem;
+}
+
+div.callout .callout-title-container {
+  font-weight: 620;
+}
+
+div.sourceCode, pre.sourceCode {
+  border-radius: 6px;
+}
+
+pre.sourceCode {
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+figure.figure {
+  margin-top: 1.3rem;
+  margin-bottom: 1.5rem;
+}
+
+figcaption {
+  font-size: .86rem;
+  line-height: 1.45;
+}
+
+.math.display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .22rem 0;
+}
+
+.book-kicker {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .78rem;
+  font-weight: 650;
+  color: var(--book-accent);
+  margin-bottom: .7rem;
+}
+
+.book-intro {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  max-width: 70ch;
+}
+
+body.quarto-dark {
+  --book-accent: #80d2ce;
+  --book-rule: #3d525a;
+}
+
+@media (max-width: 767px) {
+  main.content {
+    font-size: .98rem;
+    line-height: 1.65;
+  }
+}

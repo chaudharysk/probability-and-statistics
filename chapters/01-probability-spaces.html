@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Probability spaces – Probability and Statistics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/02-conditioning.html" rel="next">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2d1a57745d3b0889ed414551caea52e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4c3b0e99e3307d35562d99a9fafa6869.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2d1a57745d3b0889ed414551caea52e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "/"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/book.css">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-probability-spaces.html">I. Foundations of probability</a></li><li class="breadcrumb-item"><a href="../chapters/01-probability-spaces.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Probability spaces</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Probability and Statistics</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/chaudharysk/probability-and-statistics" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. Foundations of probability</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-probability-spaces.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Probability spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-conditioning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Conditioning, Bayes’ rule and independence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-discrete-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Discrete random variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-continuous-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous random variables</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. Dependence and transformations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-joint-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Joint distributions and dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-random-vectors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Random vectors and multivariate models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transformations and sums</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-generating-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Moments and generating functions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. From probability to inference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Convergence and limit theorems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-sampling-simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sampling, statistics and simulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Estimation and maximum likelihood</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-confidence-intervals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Confidence intervals and the bootstrap</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-hypothesis-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hypothesis testing and statistical power</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. Learning and stochastic models</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-bayesian-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian inference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-chains.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov chains and dependent sequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-regression-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Regression, classification and prediction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/formula-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/python-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Python reference and setup</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/practice-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Downloadable Python and mathematics labs</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#experiments-outcomes-and-events" id="toc-experiments-outcomes-and-events" class="nav-link active" data-scroll-target="#experiments-outcomes-and-events"><span class="header-section-number">1.1</span> Experiments, outcomes and events</a>
+  <ul class="collapse">
+  <li><a href="#the-event-collection" id="toc-the-event-collection" class="nav-link" data-scroll-target="#the-event-collection"><span class="header-section-number">1.1.1</span> The event collection</a></li>
+  </ul></li>
+  <li><a href="#the-axioms-of-probability" id="toc-the-axioms-of-probability" class="nav-link" data-scroll-target="#the-axioms-of-probability"><span class="header-section-number">1.2</span> The axioms of probability</a>
+  <ul class="collapse">
+  <li><a href="#complements-and-monotonicity" id="toc-complements-and-monotonicity" class="nav-link" data-scroll-target="#complements-and-monotonicity"><span class="header-section-number">1.2.1</span> Complements and monotonicity</a></li>
+  <li><a href="#inclusion-exclusion-and-the-union-bound" id="toc-inclusion-exclusion-and-the-union-bound" class="nav-link" data-scroll-target="#inclusion-exclusion-and-the-union-bound"><span class="header-section-number">1.2.2</span> Inclusion-exclusion and the union bound</a></li>
+  <li><a href="#worked-example-two-alert-types" id="toc-worked-example-two-alert-types" class="nav-link" data-scroll-target="#worked-example-two-alert-types"><span class="header-section-number">1.2.3</span> Worked example: two alert types</a></li>
+  </ul></li>
+  <li><a href="#counting-equally-likely-outcomes" id="toc-counting-equally-likely-outcomes" class="nav-link" data-scroll-target="#counting-equally-likely-outcomes"><span class="header-section-number">1.3</span> Counting equally likely outcomes</a>
+  <ul class="collapse">
+  <li><a href="#the-multiplication-principle" id="toc-the-multiplication-principle" class="nav-link" data-scroll-target="#the-multiplication-principle"><span class="header-section-number">1.3.1</span> The multiplication principle</a></li>
+  <li><a href="#worked-example-selecting-a-review-panel" id="toc-worked-example-selecting-a-review-panel" class="nav-link" data-scroll-target="#worked-example-selecting-a-review-panel"><span class="header-section-number">1.3.2</span> Worked example: selecting a review panel</a></li>
+  <li><a href="#worked-example-assigning-unique-identifiers" id="toc-worked-example-assigning-unique-identifiers" class="nav-link" data-scroll-target="#worked-example-assigning-unique-identifiers"><span class="header-section-number">1.3.3</span> Worked example: assigning unique identifiers</a></li>
+  </ul></li>
+  <li><a href="#probability-models-and-repeated-experiments" id="toc-probability-models-and-repeated-experiments" class="nav-link" data-scroll-target="#probability-models-and-repeated-experiments"><span class="header-section-number">1.4</span> Probability models and repeated experiments</a>
+  <ul class="collapse">
+  <li><a href="#python-experiment-exact-calculation-and-simulation" id="toc-python-experiment-exact-calculation-and-simulation" class="nav-link" data-scroll-target="#python-experiment-exact-calculation-and-simulation"><span class="header-section-number">1.4.1</span> Python experiment: exact calculation and simulation</a></li>
+  </ul></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems"><span class="header-section-number">1.5</span> Practice problems</a>
+  <ul class="collapse">
+  <li><a href="#exercise-1-two-workshop-sessions" id="toc-exercise-1-two-workshop-sessions" class="nav-link" data-scroll-target="#exercise-1-two-workshop-sessions"><span class="header-section-number">1.5.1</span> Exercise 1: Two workshop sessions</a></li>
+  <li><a href="#exercise-2-bounds-without-intersections" id="toc-exercise-2-bounds-without-intersections" class="nav-link" data-scroll-target="#exercise-2-bounds-without-intersections"><span class="header-section-number">1.5.2</span> Exercise 2: Bounds without intersections</a></li>
+  <li><a href="#exercise-3-ordering-files" id="toc-exercise-3-ordering-files" class="nav-link" data-scroll-target="#exercise-3-ordering-files"><span class="header-section-number">1.5.3</span> Exercise 3: Ordering files</a></li>
+  <li><a href="#exercise-4-python-validate-a-batch-acceptance-rule" id="toc-exercise-4-python-validate-a-batch-acceptance-rule" class="nav-link" data-scroll-target="#exercise-4-python-validate-a-batch-acceptance-rule"><span class="header-section-number">1.5.4</span> Exercise 4: Python — validate a batch acceptance rule</a></li>
+  <li><a href="#exercise-5-python-collision-probability-as-the-system-grows" id="toc-exercise-5-python-collision-probability-as-the-system-grows" class="nav-link" data-scroll-target="#exercise-5-python-collision-probability-as-the-system-grows"><span class="header-section-number">1.5.5</span> Exercise 5: Python — collision probability as the system grows</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/chaudharysk/probability-and-statistics/edit/main/chapters/01-probability-spaces.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/chaudharysk/probability-and-statistics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-probability-spaces.html">I. Foundations of probability</a></li><li class="breadcrumb-item"><a href="../chapters/01-probability-spaces.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Probability spaces</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Probability spaces</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Suppose a cloud service records whether each of four batch jobs completes before its deadline. Before the jobs run, we may want the probability that exactly three finish on time. The arithmetic will depend on more than the number four: we must say what the possible outcomes are, which outcomes count as success, and how probability is assigned to them. This chapter builds that language.</p>
+<section id="experiments-outcomes-and-events" class="level2 page-columns page-full" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="experiments-outcomes-and-events"><span class="header-section-number">1.1</span> Experiments, outcomes and events</h2>
+<p>A random experiment is a specified procedure with an outcome that is not known in advance. The <strong>sample space</strong> <span class="math inline">\(\Omega\)</span> is the set of possible outcomes. An <strong>event</strong> <span class="math inline">\(A\)</span> is a subset of <span class="math inline">\(\Omega\)</span> for which we can assign a probability.</p>
+<p>For two time-stamped tasks, let <span class="math inline">\(S\)</span> and <span class="math inline">\(F\)</span> mean completion on time and failure to complete on time. One useful space is</p>
+<p><span class="math display">\[
+\Omega = \{SS,SF,FS,FF\}.
+\]</span></p>
+<p>The event “at least one job finishes on time” is <span class="math inline">\(A=\{SS,SF,FS\}\)</span>. The distinction between <span class="math inline">\(SF\)</span> and <span class="math inline">\(FS\)</span> retains the identity of the task. If we instead model only the number of successes, the space becomes <span class="math inline">\(\{0,1,2\}\)</span>. A model on the second space cannot answer a question about the first task separately.</p>
+<p>Sets let us combine statements:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(A\cup B\)</span></td>
+<td>At least one event occurs</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(A\cap B\)</span></td>
+<td>Both events occur</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(A^c=\Omega\setminus A\)</span></td>
+<td>Event <span class="math inline">\(A\)</span> does not occur</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(A\setminus B\)</span></td>
+<td><span class="math inline">\(A\)</span> occurs but <span class="math inline">\(B\)</span> does not</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(A\subseteq B\)</span></td>
+<td>Every occurrence of <span class="math inline">\(A\)</span> is an occurrence of <span class="math inline">\(B\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Events are <strong>mutually exclusive</strong> (disjoint) if <span class="math inline">\(A\cap B=\varnothing\)</span>. They are exhaustive if their union is <span class="math inline">\(\Omega\)</span>. A collection of disjoint and exhaustive sets is a <strong>partition</strong>. Partitions will be central when we condition on different circumstances in the next chapter.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/01-event-operations.png" class="img-fluid figure-img" alt="Rectangle representing the sample space with overlapping circles A and B, showing the intersection, distinct regions and complement."></p>
+<figcaption>Two overlapping events in a sample space. Each shaded region has a separate probability.</figcaption>
+</figure>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><strong>Disjoint is not synonymous with independent.</strong> If two events have positive probabilities and cannot happen together, knowing one happened changes the probability of the other to zero.</p>
+</div></div><section id="the-event-collection" class="level3 page-columns page-full" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="the-event-collection"><span class="header-section-number">1.1.1</span> The event collection</h3>
+<p>For a finite or countably infinite sample space, it is usually sufficient to take the event collection <span class="math inline">\(\mathcal F\)</span> to be all subsets, denoted <span class="math inline">\(2^\Omega\)</span>. For continuous experiments, such as the time until a component stops working, we use a collection closed under the operations we need. A <strong>sigma-algebra</strong> <span class="math inline">\(\mathcal F\)</span> is a collection of subsets of <span class="math inline">\(\Omega\)</span> such that:</p>
+<ol type="1">
+<li><span class="math inline">\(\Omega\in\mathcal F\)</span>.</li>
+<li>If <span class="math inline">\(A\in\mathcal F\)</span>, then <span class="math inline">\(A^c\in\mathcal F\)</span>.</li>
+<li>If <span class="math inline">\(A_1,A_2,\ldots\in\mathcal F\)</span>, then <span class="math inline">\(\bigcup_{i=1}^{\infty}A_i\in\mathcal F\)</span>.</li>
+</ol>
+<p>This implies closure under countable intersections through De Morgan’s law, and inclusion of the empty set. In calculus-based continuous probability we work with the Borel sigma-algebra: the smallest sigma-algebra containing all open intervals (or open sets in <span class="math inline">\(\mathbb R^d\)</span>). Every interval event used in this book is measurable.</p>
+<div class="page-columns page-full"><p></p><div class="no-row-height column-margin column-container"><span class="margin-aside">The sigma-algebra requirement avoids pathological subsets of the real line that cannot be assigned probabilities consistently in the usual continuous models. You do not need to construct those subsets to use the theory.</span></div></div>
+</section>
+</section>
+<section id="the-axioms-of-probability" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="the-axioms-of-probability"><span class="header-section-number">1.2</span> The axioms of probability</h2>
+<p>A probability space is a triple <span class="math inline">\((\Omega,\mathcal F,\Pr)\)</span> satisfying:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\Pr(A)&amp;\ge 0 &amp;&amp;\text{for all } A\in\mathcal F,\\
+\Pr(\Omega)&amp;=1,\\
+\Pr\left(\bigcup_{i=1}^{\infty}A_i\right)
+&amp;=\sum_{i=1}^{\infty}\Pr(A_i)
+&amp;&amp;\text{for pairwise disjoint } A_i\in\mathcal F.
+\end{aligned}
+\]</span></p>
+<p>The third axiom is countable additivity. Finite additivity follows by including empty sets. To see that <span class="math inline">\(\Pr(\varnothing)=0\)</span>, apply the third axiom to <span class="math inline">\(A_1=\Omega\)</span> and all remaining sets empty, or apply additivity to countably many copies of <span class="math inline">\(\varnothing\)</span>: a strictly positive mass would make the sum infinite, whereas probabilities are finite.</p>
+<section id="complements-and-monotonicity" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="complements-and-monotonicity"><span class="header-section-number">1.2.1</span> Complements and monotonicity</h3>
+<p>Since <span class="math inline">\(A\)</span> and <span class="math inline">\(A^c\)</span> form a disjoint partition of the space,</p>
+<p><span class="math display">\[
+1=\Pr(A\cup A^c)=\Pr(A)+\Pr(A^c).
+\]</span></p>
+<p>Thus <span class="math inline">\(\Pr(A^c)=1-\Pr(A)\)</span>. Nonnegativity then gives <span class="math inline">\(0\le\Pr(A)\le1\)</span>.</p>
+<p>If <span class="math inline">\(A\subseteq B\)</span>, the sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\setminus A\)</span> partition <span class="math inline">\(B\)</span>. Consequently <span class="math inline">\(\Pr(B)=\Pr(A)+\Pr(B\setminus A)\ge\Pr(A)\)</span>. This is <strong>monotonicity</strong>; a more restrictive statement cannot be more probable.</p>
+</section>
+<section id="inclusion-exclusion-and-the-union-bound" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="inclusion-exclusion-and-the-union-bound"><span class="header-section-number">1.2.2</span> Inclusion-exclusion and the union bound</h3>
+<p>An ordinary sum <span class="math inline">\(\Pr(A)+\Pr(B)\)</span> double-counts the intersection. Decompose <span class="math inline">\(A\cup B\)</span> into <span class="math inline">\(A\)</span> and <span class="math inline">\(B\setminus A\)</span>, and use <span class="math inline">\(\Pr(B\setminus A)=\Pr(B)-\Pr(A\cap B)\)</span>. We obtain</p>
+<p><span class="math display">\[
+\Pr(A\cup B)=\Pr(A)+\Pr(B)-\Pr(A\cap B).
+\]</span></p>
+<p>For three events repeat this identity:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\Pr(A\cup B\cup C)
+={}&amp;\Pr(A)+\Pr(B)+\Pr(C)\\
+&amp;-\Pr(A\cap B)-\Pr(A\cap C)-\Pr(B\cap C)\\
+&amp;+\Pr(A\cap B\cap C).
+\end{aligned}
+\]</span></p>
+<p>The last term restores the mass of outcomes present in all three events. For any finite or countable collection,</p>
+<p><span class="math display">\[
+\Pr\left(\bigcup_i A_i\right)\le \sum_i\Pr(A_i).
+\]</span></p>
+<p><strong>Proof.</strong> Define <span class="math inline">\(B_1=A_1\)</span> and <span class="math inline">\(B_i=A_i\setminus\bigcup_{j&lt;i} A_j\)</span>. The <span class="math inline">\(B_i\)</span> are disjoint and have the same union as the <span class="math inline">\(A_i\)</span>. Because <span class="math inline">\(B_i\subseteq A_i\)</span>, additivity and monotonicity give the result. This inequality is useful even when events are dependent and exact intersections are difficult.</p>
+</section>
+<section id="worked-example-two-alert-types" class="level3" data-number="1.2.3">
+<h3 data-number="1.2.3" class="anchored" data-anchor-id="worked-example-two-alert-types"><span class="header-section-number">1.2.3</span> Worked example: two alert types</h3>
+<p>A service dashboard raises a latency alert <span class="math inline">\(L\)</span> on 8% of days and a memory alert <span class="math inline">\(M\)</span> on 5% of days. Both appear on 2% of days. The probability of at least one alert is <span class="math inline">\(0.08+0.05-0.02=0.11\)</span>. The probability of no alert is <span class="math inline">\(0.89\)</span>, and the probability of exactly one is <span class="math inline">\((0.08-0.02)+(0.05-0.02)=0.09\)</span>.</p>
+<p>Notice that multiplying <span class="math inline">\(0.08\)</span> by <span class="math inline">\(0.05\)</span> would imply an intersection probability of <span class="math inline">\(0.004\)</span>, inconsistent with the observed model. The probability axioms constrain allowable combinations: for example, <span class="math inline">\(\Pr(L\cap M)\)</span> cannot exceed <span class="math inline">\(0.05\)</span>.</p>
+</section>
+</section>
+<section id="counting-equally-likely-outcomes" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="counting-equally-likely-outcomes"><span class="header-section-number">1.3</span> Counting equally likely outcomes</h2>
+<p>If a finite sample space has <span class="math inline">\(N\)</span> equally likely elementary outcomes, additivity forces each to have probability <span class="math inline">\(1/N\)</span>. Hence</p>
+<p><span class="math display">\[
+\Pr(A)=\frac{|A|}{|\Omega|}.
+\]</span></p>
+<p>This is a derived rule, not a definition that can be applied to every experiment. An unfair spinner may have equally many sectors but different probability masses.</p>
+<section id="the-multiplication-principle" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="the-multiplication-principle"><span class="header-section-number">1.3.1</span> The multiplication principle</h3>
+<p>If stage one has <span class="math inline">\(n_1\)</span> choices, and each of them permits exactly <span class="math inline">\(n_2\)</span> choices at stage two, there are <span class="math inline">\(n_1 n_2\)</span> ordered pairs. Applying the argument repeatedly gives <span class="math inline">\(\prod_{j=1}^k n_j\)</span> complete sequences.</p>
+<p>For <span class="math inline">\(k\)</span> selections from <span class="math inline">\(n\)</span> distinct items <strong>without replacement</strong>, ordering matters and the available counts decrease:</p>
+<p><span class="math display">\[
+P(n,k)=n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}.
+\]</span></p>
+<p>Here <span class="math inline">\(n!=1\cdot2\cdots n\)</span> and <span class="math inline">\(0!=1\)</span>. Each unordered set of <span class="math inline">\(k\)</span> distinct items corresponds to exactly <span class="math inline">\(k!\)</span> orderings. Dividing gives the binomial coefficient</p>
+<p><span class="math display">\[
+\binom nk=\frac{n!}{k!(n-k)!}.
+\]</span></p>
+<p>The identity <span class="math inline">\(\binom nk=\binom n{n-k}\)</span> follows by selecting either the included items or the excluded items. Summing over <span class="math inline">\(k\)</span> counts every subset once, so <span class="math inline">\(\sum_{k=0}^{n}\binom nk=2^n\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Experiment</th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ordered, repetition allowed</td>
+<td style="text-align: right;"><span class="math inline">\(n^k\)</span></td>
+</tr>
+<tr class="even">
+<td>Ordered, no repetition</td>
+<td style="text-align: right;"><span class="math inline">\(n!/(n-k)!\)</span></td>
+</tr>
+<tr class="odd">
+<td>Unordered, no repetition</td>
+<td style="text-align: right;"><span class="math inline">\(\binom nk\)</span></td>
+</tr>
+<tr class="even">
+<td>Unordered, repetition allowed</td>
+<td style="text-align: right;"><span class="math inline">\(\binom{n+k-1}{k}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The last expression counts nonnegative integer solutions <span class="math inline">\(x_1+\cdots+x_n=k\)</span>. Place <span class="math inline">\(k\)</span> identical objects in a row with <span class="math inline">\(n-1\)</span> separators; choosing the separator locations among <span class="math inline">\(n+k-1\)</span> positions gives a one-to-one correspondence.</p>
+</section>
+<section id="worked-example-selecting-a-review-panel" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="worked-example-selecting-a-review-panel"><span class="header-section-number">1.3.2</span> Worked example: selecting a review panel</h3>
+<p>A workshop has 7 software engineers and 5 statisticians. Four people are sampled uniformly without replacement for a review panel. There are <span class="math inline">\(\binom{12}{4}=495\)</span> equally likely panels. To obtain exactly two people from each group, choose them separately:</p>
+<p><span class="math display">\[
+\Pr(\text{two from each})
+=\frac{\binom72\binom52}{\binom{12}4}
+=\frac{210}{495}=\frac{14}{33}.
+\]</span></p>
+<p>The formula counts unordered panels. It would also work to count ordered sequences, but the numerator and denominator must then use the same ordering convention.</p>
+</section>
+<section id="worked-example-assigning-unique-identifiers" class="level3" data-number="1.3.3">
+<h3 data-number="1.3.3" class="anchored" data-anchor-id="worked-example-assigning-unique-identifiers"><span class="header-section-number">1.3.3</span> Worked example: assigning unique identifiers</h3>
+<p>Suppose three labels are sampled independently and uniformly from an alphabet of nine labels. We are interested in at least one collision. The total is <span class="math inline">\(9^3\)</span>. Exactly <span class="math inline">\(9\cdot8\cdot7\)</span> sequences are collision-free, so</p>
+<p><span class="math display">\[
+\Pr(\text{collision})=1-\frac{9\cdot8\cdot7}{9^3}
+=1-\frac{56}{81}=\frac{25}{81}.
+\]</span></p>
+<p>The complement turns a complicated union of pairwise collision events into a manageable product.</p>
+</section>
+</section>
+<section id="probability-models-and-repeated-experiments" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="probability-models-and-repeated-experiments"><span class="header-section-number">1.4</span> Probability models and repeated experiments</h2>
+<p>A probability model may be defined by weights. For example, a small classifier returns one of three labels with probabilities <span class="math inline">\(0.15,0.35,0.50\)</span>. These masses are nonnegative and sum to one. The probability of a collection of labels is the sum of their masses.</p>
+<p>The empirical frequency of an event in <span class="math inline">\(N\)</span> repetitions is</p>
+<p><span class="math display">\[
+\widehat p_N = \frac{1}{N}\sum_{i=1}^{N} \mathbf{1}\{A_i\},
+\]</span></p>
+<p>where <span class="math inline">\(\mathbf{1}\)</span> equals one if its statement holds and zero otherwise. If the experiments are independent and generated by the same probability model, the law of large numbers (Chapter 9) explains why this fraction tends to the true probability. A finite simulation does not prove an identity; it checks whether a numerical experiment is consistent with the mathematics.</p>
+<section id="python-experiment-exact-calculation-and-simulation" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="python-experiment-exact-calculation-and-simulation"><span class="header-section-number">1.4.1</span> Python experiment: exact calculation and simulation</h3>
+<p>The example below uses the review-panel model. The first sample method draws an entire panel uniformly; it does not draw four people with replacement. Repeating it lets us compare exact and approximate answers.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">731</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>people <span class="op">=</span> np.array([<span class="dv">1</span>] <span class="op">*</span> <span class="dv">7</span> <span class="op">+</span> [<span class="dv">0</span>] <span class="op">*</span> <span class="dv">5</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>exact <span class="op">=</span> math.comb(<span class="dv">7</span>, <span class="dv">2</span>) <span class="op">*</span> math.comb(<span class="dv">5</span>, <span class="dv">2</span>) <span class="op">/</span> math.comb(<span class="dv">12</span>, <span class="dv">4</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">30_000</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>hits <span class="op">=</span> np.array([</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    rng.choice(people, size<span class="op">=</span><span class="dv">4</span>, replace<span class="op">=</span><span class="va">False</span>).<span class="bu">sum</span>() <span class="op">==</span> <span class="dv">2</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(N)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>estimate <span class="op">=</span> hits.mean()</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>se <span class="op">=</span> np.sqrt(estimate <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> estimate) <span class="op">/</span> N)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Exact: </span><span class="sc">{</span>exact<span class="sc">:.6f}</span><span class="ss">"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Simulation: </span><span class="sc">{</span>estimate<span class="sc">:.6f}</span><span class="ss"> (MC standard error </span><span class="sc">{</span>se<span class="sc">:.4f}</span><span class="ss">)"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">abs</span>(estimate <span class="op">-</span> exact) <span class="op">&lt;</span> <span class="dv">5</span> <span class="op">*</span> se</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The estimated standard error measures Monte Carlo variability, not an error in the formula. With more repetitions, the discrepancy typically decreases proportionally to <span class="math inline">\(N^{-1/2}\)</span>.</p>
+</section>
+</section>
+<section id="practice-problems" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="practice-problems"><span class="header-section-number">1.5</span> Practice problems</h2>
+<p>Try each problem before revealing its solution. The <a href="../labs/01-practice.ipynb">Python practice notebook</a> and <a href="../labs/01-solutions.ipynb">worked notebook</a> are available as downloads.</p>
+<section id="exercise-1-two-workshop-sessions" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="exercise-1-two-workshop-sessions"><span class="header-section-number">1.5.1</span> Exercise 1: Two workshop sessions</h3>
+<p>At an event, 65% attend a session on optimization, 48% attend a session on statistics, and 30% attend both. Find the probability of attending at least one, exactly one, and neither.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(O\)</span> and <span class="math inline">\(S\)</span> be the events. Inclusion-exclusion gives <span class="math inline">\(\Pr(O\cup S)=0.65+0.48-0.30=0.83\)</span>. Exactly one has probability <span class="math inline">\(0.65+0.48-2(0.30)=0.53\)</span>. Neither has probability <span class="math inline">\(1-0.83=0.17\)</span>. The three categories both, exactly one, neither sum to <span class="math inline">\(0.30+0.53+0.17=1\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-bounds-without-intersections" class="level3" data-number="1.5.2">
+<h3 data-number="1.5.2" class="anchored" data-anchor-id="exercise-2-bounds-without-intersections"><span class="header-section-number">1.5.2</span> Exercise 2: Bounds without intersections</h3>
+<p>For events <span class="math inline">\(A,B\)</span> with <span class="math inline">\(\Pr(A)=0.7\)</span> and <span class="math inline">\(\Pr(B)=0.55\)</span>, prove that <span class="math inline">\(0.25\le \Pr(A\cap B)\le0.55\)</span>. Show that both extremes are attainable with a uniform experiment on <span class="math inline">\([0,1]\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The upper bound is monotonicity. The lower bound follows from <span class="math inline">\(1\ge\Pr(A\cup B)=1.25-\Pr(A\cap B)\)</span>. Take <span class="math inline">\(A=[0,0.7]\)</span> and <span class="math inline">\(B=[0.45,1]\)</span> for the minimum: their overlap has length <span class="math inline">\(0.25\)</span>. For the maximum take <span class="math inline">\(B=[0,0.55]\subset A\)</span>. Endpoints have zero probability in the uniform model.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-3-ordering-files" class="level3" data-number="1.5.3">
+<h3 data-number="1.5.3" class="anchored" data-anchor-id="exercise-3-ordering-files"><span class="header-section-number">1.5.3</span> Exercise 3: Ordering files</h3>
+<p>Seven different files must be placed in a queue. Three specified files must appear consecutively, in any internal order. How many valid queues are there, and what is the probability when all <span class="math inline">\(7!\)</span> orders are equally likely?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Treat the three consecutive files as one block. The block and the four remaining files form five distinct objects with <span class="math inline">\(5!\)</span> possible orders. The block has <span class="math inline">\(3!\)</span> internal permutations. The count is <span class="math inline">\(5!3!=720\)</span> and the probability is <span class="math inline">\(720/7!=1/7\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-4-python-validate-a-batch-acceptance-rule" class="level3" data-number="1.5.4">
+<h3 data-number="1.5.4" class="anchored" data-anchor-id="exercise-4-python-validate-a-batch-acceptance-rule"><span class="header-section-number">1.5.4</span> Exercise 4: Python — validate a batch acceptance rule</h3>
+<p>A delivery contains 10 satisfactory and 3 damaged items. An inspector samples 5 without replacement; a batch is accepted if the sample contains at most one damaged item. Derive the exact probability, implement the formula with combinations, simulate 40,000 inspections, and print the Monte Carlo standard error. Explain why sampling with replacement changes the model.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The number of equally likely samples is <span class="math inline">\(\binom{13}{5}\)</span>. Zero damaged items gives <span class="math inline">\(\binom{10}{5}\)</span> samples and one gives <span class="math inline">\(\binom31\binom{10}{4}\)</span>. Thus</p>
+<p><span class="math display">\[
+p=\frac{\binom{10}{5}+3\binom{10}{4}}{\binom{13}{5}}.
+\]</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> comb</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">738</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>exact <span class="op">=</span> (comb(<span class="dv">10</span>, <span class="dv">5</span>) <span class="op">+</span> comb(<span class="dv">3</span>, <span class="dv">1</span>) <span class="op">*</span> comb(<span class="dv">10</span>, <span class="dv">4</span>)) <span class="op">/</span> comb(<span class="dv">13</span>, <span class="dv">5</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>items <span class="op">=</span> np.r_[np.zeros(<span class="dv">10</span>, dtype<span class="op">=</span><span class="bu">int</span>), np.ones(<span class="dv">3</span>, dtype<span class="op">=</span><span class="bu">int</span>)]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">40_000</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>accepted <span class="op">=</span> np.array([</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    rng.choice(items, <span class="dv">5</span>, replace<span class="op">=</span><span class="va">False</span>).<span class="bu">sum</span>() <span class="op">&lt;=</span> <span class="dv">1</span> <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(N)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>p_hat <span class="op">=</span> accepted.mean()</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>se <span class="op">=</span> (p_hat <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p_hat) <span class="op">/</span> N) <span class="op">**</span> <span class="fl">0.5</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Exact </span><span class="sc">{</span>exact<span class="sc">:.5f}</span><span class="ss">; simulation </span><span class="sc">{</span>p_hat<span class="sc">:.5f}</span><span class="ss">; SE </span><span class="sc">{</span>se<span class="sc">:.5f}</span><span class="ss">"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">abs</span>(p_hat <span class="op">-</span> exact) <span class="op">&lt;</span> <span class="dv">5</span> <span class="op">*</span> se</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With replacement, a damaged item can be chosen more than once; the remaining proportions do not change after a draw. The count is then binomial rather than hypergeometric.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-5-python-collision-probability-as-the-system-grows" class="level3" data-number="1.5.5">
+<h3 data-number="1.5.5" class="anchored" data-anchor-id="exercise-5-python-collision-probability-as-the-system-grows"><span class="header-section-number">1.5.5</span> Exercise 5: Python — collision probability as the system grows</h3>
+<p>There are <span class="math inline">\(m=30\)</span> possible labels. For <span class="math inline">\(k=1,\ldots,20\)</span>, calculate the exact probability that at least two of <span class="math inline">\(k\)</span> independently sampled labels match. Simulate 15,000 sequences at each <span class="math inline">\(k\)</span>, then plot exact and simulated probabilities. Find the smallest <span class="math inline">\(k\)</span> with collision probability at least one half.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The first label is unrestricted. Given no previous collision, label <span class="math inline">\(j+1\)</span> has <span class="math inline">\((m-j)/m\)</span> chance of differing from all previous labels. Therefore <span class="math inline">\(p_k=1-\prod_{j=0}^{k-1}(1-j/m)\)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">59</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>m, N <span class="op">=</span> <span class="dv">30</span>, <span class="dv">15_000</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>ks <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">21</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>exact <span class="op">=</span> np.array([<span class="dv">1</span> <span class="op">-</span> np.prod(<span class="dv">1</span> <span class="op">-</span> np.arange(k) <span class="op">/</span> m) <span class="cf">for</span> k <span class="kw">in</span> ks])</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> []</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> ks:</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    draws <span class="op">=</span> np.sort(rng.integers(m, size<span class="op">=</span>(N, k)), axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    sim.append(np.<span class="bu">any</span>(np.diff(draws, axis<span class="op">=</span><span class="dv">1</span>) <span class="op">==</span> <span class="dv">0</span>, axis<span class="op">=</span><span class="dv">1</span>).mean())</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> np.array(sim)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>threshold <span class="op">=</span> ks[exact <span class="op">&gt;=</span> <span class="fl">.5</span>][<span class="dv">0</span>]</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"First crossing:"</span>, threshold)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> threshold <span class="op">==</span> <span class="dv">7</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>plt.plot(ks, exact, label<span class="op">=</span><span class="st">"Exact"</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>plt.scatter(ks, sim, s<span class="op">=</span><span class="dv">18</span>, label<span class="op">=</span><span class="st">"Simulation"</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="fl">.5</span>, color<span class="op">=</span><span class="st">"gray"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Number of labels"</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Collision probability"</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The crossing is <span class="math inline">\(k=7\)</span>. The number of possible matching pairs grows quadratically with <span class="math inline">\(k\)</span>, so a collision becomes likely well before all 30 labels have been used.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/chaudharysk\.github\.io\/probability-and-statistics\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Welcome">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Welcome</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/02-conditioning.html" class="pagination-link" aria-label="Conditioning, Bayes' rule and independence">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Conditioning, Bayes’ rule and independence</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Probability and Statistics · Shashikant Chaudhary</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/chaudharysk/probability-and-statistics/edit/main/chapters/01-probability-spaces.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/chaudharysk/probability-and-statistics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>An open online textbook · Built with Quarto</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

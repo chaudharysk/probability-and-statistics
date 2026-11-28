@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Estimation and maximum likelihood – Probability and Statistics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/12-confidence-intervals.html" rel="next">
+<link href="../chapters/10-sampling-simulation.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2d1a57745d3b0889ed414551caea52e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4c3b0e99e3307d35562d99a9fafa6869.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2d1a57745d3b0889ed414551caea52e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "/"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/book.css">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/09-convergence.html">III. From probability to inference</a></li><li class="breadcrumb-item"><a href="../chapters/11-estimation.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Estimation and maximum likelihood</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Probability and Statistics</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/chaudharysk/probability-and-statistics" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. Foundations of probability</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-probability-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Probability spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-conditioning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Conditioning, Bayes’ rule and independence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-discrete-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Discrete random variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-continuous-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous random variables</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. Dependence and transformations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-joint-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Joint distributions and dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-random-vectors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Random vectors and multivariate models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transformations and sums</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-generating-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Moments and generating functions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. From probability to inference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Convergence and limit theorems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-sampling-simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sampling, statistics and simulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-estimation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Estimation and maximum likelihood</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-confidence-intervals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Confidence intervals and the bootstrap</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-hypothesis-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hypothesis testing and statistical power</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. Learning and stochastic models</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-bayesian-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian inference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-chains.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov chains and dependent sequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-regression-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Regression, classification and prediction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/formula-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/python-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Python reference and setup</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/practice-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Downloadable Python and mathematics labs</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#models-parameters-and-estimators" id="toc-models-parameters-and-estimators" class="nav-link active" data-scroll-target="#models-parameters-and-estimators"><span class="header-section-number">11.1</span> Models, parameters and estimators</a></li>
+  <li><a href="#the-method-of-moments" id="toc-the-method-of-moments" class="nav-link" data-scroll-target="#the-method-of-moments"><span class="header-section-number">11.2</span> The method of moments</a></li>
+  <li><a href="#the-likelihood-function" id="toc-the-likelihood-function" class="nav-link" data-scroll-target="#the-likelihood-function"><span class="header-section-number">11.3</span> The likelihood function</a>
+  <ul class="collapse">
+  <li><a href="#bernoulli-and-poisson-examples" id="toc-bernoulli-and-poisson-examples" class="nav-link" data-scroll-target="#bernoulli-and-poisson-examples"><span class="header-section-number">11.3.1</span> Bernoulli and Poisson examples</a></li>
+  <li><a href="#exponential-rates-and-finite-sample-bias" id="toc-exponential-rates-and-finite-sample-bias" class="nav-link" data-scroll-target="#exponential-rates-and-finite-sample-bias"><span class="header-section-number">11.3.2</span> Exponential rates and finite-sample bias</a></li>
+  <li><a href="#normal-mean-and-variance" id="toc-normal-mean-and-variance" class="nav-link" data-scroll-target="#normal-mean-and-variance"><span class="header-section-number">11.3.3</span> Normal mean and variance</a></li>
+  <li><a href="#a-support-dependent-example" id="toc-a-support-dependent-example" class="nav-link" data-scroll-target="#a-support-dependent-example"><span class="header-section-number">11.3.4</span> A support-dependent example</a></li>
+  </ul></li>
+  <li><a href="#sufficiency" id="toc-sufficiency" class="nav-link" data-scroll-target="#sufficiency"><span class="header-section-number">11.4</span> Sufficiency</a></li>
+  <li><a href="#fisher-information-and-the-cramérrao-bound" id="toc-fisher-information-and-the-cramérrao-bound" class="nav-link" data-scroll-target="#fisher-information-and-the-cramérrao-bound"><span class="header-section-number">11.5</span> Fisher information and the Cramér–Rao bound</a>
+  <ul class="collapse">
+  <li><a href="#large-sample-likelihood-theory" id="toc-large-sample-likelihood-theory" class="nav-link" data-scroll-target="#large-sample-likelihood-theory"><span class="header-section-number">11.5.1</span> Large-sample likelihood theory</a></li>
+  </ul></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems"><span class="header-section-number">11.6</span> Practice problems</a>
+  <ul class="collapse">
+  <li><a href="#exercise-1-estimate-a-count-rate" id="toc-exercise-1-estimate-a-count-rate" class="nav-link" data-scroll-target="#exercise-1-estimate-a-count-rate"><span class="header-section-number">11.6.1</span> Exercise 1: Estimate a count rate</a></li>
+  <li><a href="#exercise-2-information-about-a-normal-mean" id="toc-exercise-2-information-about-a-normal-mean" class="nav-link" data-scroll-target="#exercise-2-information-about-a-normal-mean"><span class="header-section-number">11.6.2</span> Exercise 2: Information about a normal mean</a></li>
+  <li><a href="#exercise-3-uniform-endpoints" id="toc-exercise-3-uniform-endpoints" class="nav-link" data-scroll-target="#exercise-3-uniform-endpoints"><span class="header-section-number">11.6.3</span> Exercise 3: Uniform endpoints</a></li>
+  <li><a href="#exercise-4-see-bias-and-mse-python" id="toc-exercise-4-see-bias-and-mse-python" class="nav-link" data-scroll-target="#exercise-4-see-bias-and-mse-python"><span class="header-section-number">11.6.4</span> Exercise 4: See bias and MSE (Python)</a></li>
+  <li><a href="#exercise-5-numerically-maximize-a-likelihood-python" id="toc-exercise-5-numerically-maximize-a-likelihood-python" class="nav-link" data-scroll-target="#exercise-5-numerically-maximize-a-likelihood-python"><span class="header-section-number">11.6.5</span> Exercise 5: Numerically maximize a likelihood (Python)</a></li>
+  <li><a href="#exercise-6-compare-method-of-moments-and-mle-python" id="toc-exercise-6-compare-method-of-moments-and-mle-python" class="nav-link" data-scroll-target="#exercise-6-compare-method-of-moments-and-mle-python"><span class="header-section-number">11.6.6</span> Exercise 6: Compare method-of-moments and MLE (Python)</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/chaudharysk/probability-and-statistics/edit/main/chapters/11-estimation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/chaudharysk/probability-and-statistics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/09-convergence.html">III. From probability to inference</a></li><li class="breadcrumb-item"><a href="../chapters/11-estimation.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Estimation and maximum likelihood</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-estimation" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Estimation and maximum likelihood</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Imagine monitoring a system whose job arrivals follow a Poisson model, but whose arrival rate is unknown. Probability would ask how likely a count of twelve is for a given rate. Inference reverses the problem: given observed counts, what rate is supported by the observations, and how uncertain is that estimate?</p>
+<section id="models-parameters-and-estimators" class="level2 page-columns page-full" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="models-parameters-and-estimators"><span class="header-section-number">11.1</span> Models, parameters and estimators</h2>
+<p>A parametric statistical model is a family <span class="math inline">\(\{P_\theta:\theta\in\Theta\}\)</span> of probability laws indexed by an unknown parameter. The model is identifiable if <span class="math inline">\(P_{\theta_1}=P_{\theta_2}\)</span> implies <span class="math inline">\(\theta_1=\theta_2\)</span>. Without identifiability, distinct parameter values imply exactly the same observable distribution, so no amount of data can distinguish them.</p>
+<p>An estimator <span class="math inline">\(\widehat\theta=T(X_1,\ldots,X_n)\)</span> is a statistic used to infer <span class="math inline">\(\theta\)</span>. Its value after observing data is an estimate. We evaluate an estimator across repeated samples from <span class="math inline">\(P_\theta\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{Bias}_\theta(T)&amp;=E_\theta[T]-\theta,\\
+\operatorname{MSE}_\theta(T)&amp;=E_\theta[(T-\theta)^2]\\
+&amp;=\operatorname{Var}_\theta(T)+\operatorname{Bias}_\theta(T)^2.
+\end{aligned}
+\]</span></p>
+<p>To derive the final identity, write <span class="math inline">\(T-\theta=(T-E_\theta T)+(E_\theta T-\theta)\)</span>, expand the square, and note the expected cross term is zero. An estimator is consistent if <span class="math inline">\(T_n\xrightarrow P\theta\)</span> under each relevant true <span class="math inline">\(\theta\)</span>. Unbiasedness is a finite-sample property; consistency is asymptotic. Neither implies the other without additional conditions.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>The loss used here is squared error. Another decision problem may prefer absolute error or a strongly asymmetric loss. The best estimator depends on both the model and the objective.</p>
+</div></div></section>
+<section id="the-method-of-moments" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="the-method-of-moments"><span class="header-section-number">11.2</span> The method of moments</h2>
+<p>For a model with <span class="math inline">\(k\)</span> parameters, choose <span class="math inline">\(k\)</span> population moment equations and replace the expectations by sample averages. Solve for the parameters. For example, if <span class="math inline">\(X_i\sim\operatorname{Gamma}(\alpha,\lambda)\)</span>, then <span class="math inline">\(m=E[X]=\alpha/\lambda\)</span> and <span class="math inline">\(v=\operatorname{Var}(X)=\alpha/\lambda^2\)</span>. Solving gives</p>
+<p><span class="math display">\[
+\widehat\alpha_{\rm MOM}=\frac{\bar X^2}{\widehat v},\qquad
+\widehat\lambda_{\rm MOM}=\frac{\bar X}{\widehat v},\quad
+\widehat v=\frac1n\sum_i(X_i-\bar X)^2.
+\]</span></p>
+<p>When the model has positive variance, the LLN for the first two raw moments and continuity of these formulas imply consistency. Moment estimates can be useful starting points for numerical optimization. The method depends on which moments are matched, and sample moments may occasionally lie outside the model’s admissible range.</p>
+</section>
+<section id="the-likelihood-function" class="level2 page-columns page-full" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="the-likelihood-function"><span class="header-section-number">11.3</span> The likelihood function</h2>
+<p>Given independent observations <span class="math inline">\(x_1,\dots,x_n\)</span> from a PMF or PDF <span class="math inline">\(f_\theta\)</span>, the likelihood function is</p>
+<p><span class="math display">\[
+L(\theta;x)=\prod_{i=1}^n f_\theta(x_i).
+\]</span></p>
+<p>The data are fixed and <span class="math inline">\(\theta\)</span> varies. For continuous data it is a joint density evaluated at the observations, not the probability of observing precisely those values. It need not integrate to one over <span class="math inline">\(\Theta\)</span>.</p>
+<p>The maximum likelihood estimator (MLE) maximizes the likelihood. Since <span class="math inline">\(\log\)</span> is strictly increasing, maximizing the log-likelihood is equivalent:</p>
+<p><span class="math display">\[
+\widehat\theta_{\rm MLE}\in\arg\max_{\theta\in\Theta}\ell(\theta),
+\qquad \ell(\theta)=\sum_i\log f_\theta(x_i).
+\]</span></p>
+<p>At a differentiable interior maximum the score <span class="math inline">\(U(\theta)=\ell'(\theta)\)</span> is zero; a negative second derivative confirms a strict local maximum. A global maximum may be on a boundary or at a nondifferentiable point. If the log-likelihood is concave, any interior stationary point is global.</p>
+<section id="bernoulli-and-poisson-examples" class="level3" data-number="11.3.1">
+<h3 data-number="11.3.1" class="anchored" data-anchor-id="bernoulli-and-poisson-examples"><span class="header-section-number">11.3.1</span> Bernoulli and Poisson examples</h3>
+<p>For Bernoulli observations of count <span class="math inline">\(s=\sum_i x_i\)</span>, the log-likelihood on <span class="math inline">\(0&lt;p&lt;1\)</span> is</p>
+<p><span class="math display">\[
+\ell(p)=s\log p+(n-s)\log(1-p).
+\]</span></p>
+<p>When <span class="math inline">\(0&lt;s&lt;n\)</span>, its derivative <span class="math inline">\(s/p-(n-s)/(1-p)\)</span> vanishes exactly at <span class="math inline">\(p=s/n\)</span>. The second derivative is <span class="math inline">\(-s/p^2-(n-s)/(1-p)^2&lt;0\)</span>, proving maximality. When <span class="math inline">\(s=0\)</span> or <span class="math inline">\(s=n\)</span>, monotonicity gives the boundary MLE 0 or 1. Thus the MLE is <span class="math inline">\(\bar X\)</span> including the endpoints.</p>
+<p>For Poisson counts with rate <span class="math inline">\(\lambda&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\ell(\lambda)=-n\lambda+s\log\lambda-\sum_i\log(x_i!).
+\]</span></p>
+<p>If <span class="math inline">\(s&gt;0\)</span>, the derivative is <span class="math inline">\(-n+s/\lambda\)</span> and the maximum is <span class="math inline">\(\widehat\lambda=\bar X\)</span>. If <span class="math inline">\(s=0\)</span> the likelihood decreases with <span class="math inline">\(\lambda\)</span>, so its supremum is approached as <span class="math inline">\(\lambda\downarrow0\)</span> (attained at zero if the degenerate law is included).</p>
+</section>
+<section id="exponential-rates-and-finite-sample-bias" class="level3" data-number="11.3.2">
+<h3 data-number="11.3.2" class="anchored" data-anchor-id="exponential-rates-and-finite-sample-bias"><span class="header-section-number">11.3.2</span> Exponential rates and finite-sample bias</h3>
+<p>For exponential observations of rate <span class="math inline">\(\lambda\)</span>,</p>
+<p><span class="math display">\[
+\ell(\lambda)=n\log\lambda-\lambda T,\qquad T=\sum_i x_i.
+\]</span></p>
+<p>The derivative gives <span class="math inline">\(\widehat\lambda=n/T\)</span> and <span class="math inline">\(\ell''=-n/\lambda^2&lt;0\)</span>. The sum <span class="math inline">\(T\sim\operatorname{Gamma}(n,\lambda)\)</span>. For <span class="math inline">\(n&gt;1\)</span>,</p>
+<p><span class="math display">\[
+E[T^{-1}]=\frac{\lambda^n}{\Gamma(n)}\int_0^\infty t^{n-2}e^{-\lambda t}dt
+=\frac{\lambda}{n-1}.
+\]</span></p>
+<p>Hence <span class="math inline">\(E[\widehat\lambda]=n\lambda/(n-1)&gt;\lambda\)</span>. The estimator <span class="math inline">\((n-1)/T\)</span> is unbiased. Nevertheless, the MLE is consistent because <span class="math inline">\(T/n\xrightarrow P1/\lambda\)</span>.</p>
+<div id="fig-likelihood" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Poisson relative likelihood and relative log-likelihood both reach their maximum at rate three.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-likelihood-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/11-likelihood.png" class="img-fluid figure-img" alt="Poisson relative likelihood and relative log-likelihood both reach their maximum at rate three.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-likelihood-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.1: A relative Poisson likelihood and the corresponding log-likelihood. The maximizer is the observed mean, not a posterior probability.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="normal-mean-and-variance" class="level3 page-columns page-full" data-number="11.3.3">
+<h3 data-number="11.3.3" class="anchored" data-anchor-id="normal-mean-and-variance"><span class="header-section-number">11.3.3</span> Normal mean and variance</h3>
+<p>For iid normal observations with unknown <span class="math inline">\(\mu\)</span> and <span class="math inline">\(v=\sigma^2&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\ell(\mu,v)=-\frac n2\log(2\pi v)-\frac{1}{2v}\sum_i(x_i-\mu)^2.
+\]</span></p>
+<p>For fixed <span class="math inline">\(v\)</span>, the unique maximizer in <span class="math inline">\(\mu\)</span> is <span class="math inline">\(\bar x\)</span> by the residual-sum identity. Substituting it and differentiating with respect to <span class="math inline">\(v\)</span> gives</p>
+<p><span class="math display">\[
+\widehat\mu=\bar X,\qquad
+\widehat v=\frac1n\sum_i(X_i-\bar X)^2.
+\]</span></p>
+<p>With nonzero residual sum of squares, the profile log-likelihood increases until this positive variance then decreases, proving the maximum. If every observation equals the same value, the likelihood diverges as <span class="math inline">\(v\downarrow0\)</span> at <span class="math inline">\(\mu=\bar x\)</span>; a positive-variance MLE does not exist in this exceptional case. For <span class="math inline">\(n\ge2\)</span> and a nondegenerate normal model the exceptional event has probability zero.</p>
+<div class="page-columns page-full"><p></p><div class="no-row-height column-margin column-container"><span class="margin-aside">The unbiased variance estimator from <a href="10-sampling-simulation.html" class="quarto-xref"><span>Chapter 10</span></a> divides by <span class="math inline">\(n-1\)</span>; the normal MLE divides by <span class="math inline">\(n\)</span>. They answer different optimization questions.</span></div></div>
+</section>
+<section id="a-support-dependent-example" class="level3" data-number="11.3.4">
+<h3 data-number="11.3.4" class="anchored" data-anchor-id="a-support-dependent-example"><span class="header-section-number">11.3.4</span> A support-dependent example</h3>
+<p>If <span class="math inline">\(X_i\sim\operatorname{Uniform}(0,\theta)\)</span> with <span class="math inline">\(\theta&gt;0\)</span>, the likelihood is <span class="math inline">\(\theta^{-n}\mathbf1_{\{\theta\ge X_{(n)}\}}\)</span> (choose the endpoint-inclusive density version). For feasible <span class="math inline">\(\theta\)</span> it decreases, so <span class="math inline">\(\widehat\theta=X_{(n)}\)</span>. The derivative does not vanish at the maximum.</p>
+<p>Since <span class="math inline">\(P(X_{(n)}\le x)=(x/\theta)^n\)</span> for <span class="math inline">\(0\le x\le\theta\)</span>, integration gives <span class="math inline">\(E[X_{(n)}]=n\theta/(n+1)\)</span>. Multiplying the sample maximum by <span class="math inline">\((n+1)/n\)</span> removes this bias. The usual regular MLE asymptotic theory will not apply unchanged because the support depends on the unknown parameter.</p>
+</section>
+</section>
+<section id="sufficiency" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="sufficiency"><span class="header-section-number">11.4</span> Sufficiency</h2>
+<p>A statistic <span class="math inline">\(T(X)\)</span> is sufficient for <span class="math inline">\(\theta\)</span> if the conditional distribution of the data given <span class="math inline">\(T\)</span> does not depend on <span class="math inline">\(\theta\)</span>. In a dominated parametric model, the factorization theorem says this is equivalent (up to appropriate null sets) to</p>
+<p><span class="math display">\[
+f_\theta(x)=g_\theta(T(x))h(x)
+\]</span></p>
+<p>with <span class="math inline">\(h\)</span> independent of <span class="math inline">\(\theta\)</span>. To see the discrete direction, condition on <span class="math inline">\(T=t\)</span>: the factor <span class="math inline">\(g_\theta(t)\)</span> cancels between numerator and denominator,</p>
+<p><span class="math display">\[
+P_\theta(X=x\mid T=t)
+=\frac{h(x)}{\sum_{y:T(y)=t}h(y)}
+\]</span></p>
+<p>for feasible <span class="math inline">\(x\)</span> and <span class="math inline">\(t\)</span>. The general theorem extends the argument to densities and conditional measures. In the Poisson model the likelihood factors into <span class="math inline">\(e^{-n\lambda}\lambda^{\sum x_i}\)</span> and <span class="math inline">\(\prod_i1/x_i!\)</span>, proving the total count is sufficient. Once the total is known, the distribution of how counts were allocated to observations contains no extra information about the shared rate.</p>
+</section>
+<section id="fisher-information-and-the-cramérrao-bound" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="fisher-information-and-the-cramérrao-bound"><span class="header-section-number">11.5</span> Fisher information and the Cramér–Rao bound</h2>
+<p>Consider a differentiable one-parameter model with parameter-independent support, sufficiently integrable derivatives to differentiate under the integral, and finite positive information. For one observation define the score <span class="math inline">\(u_\theta(X)=\partial_\theta\log f_\theta(X)\)</span> and information</p>
+<p><span class="math display">\[
+I(\theta)=E_\theta[u_\theta(X)^2].
+\]</span></p>
+<p>Since <span class="math inline">\(\partial_\theta f_\theta=f_\theta u_\theta\)</span>, differentiating <span class="math inline">\(\int f_\theta=1\)</span> gives <span class="math inline">\(E_\theta u_\theta=0\)</span>. Under twice-differentiability and valid interchange again, differentiating <span class="math inline">\(E_\theta u_\theta=0\)</span> yields <span class="math inline">\(I(\theta)=-E_\theta[\partial_\theta^2\log f_\theta(X)]\)</span>. For iid observations, independent mean-zero scores add, and total information is <span class="math inline">\(nI(\theta)\)</span>.</p>
+<p>If <span class="math inline">\(T\)</span> is unbiased with finite variance and the differentiating-expectation identity is justified,</p>
+<p><span class="math display">\[
+1=\partial_\theta E_\theta[T]
+=E_\theta[TU(\theta)]
+=\operatorname{Cov}_\theta(T,U).
+\]</span></p>
+<p>By Cauchy–Schwarz,</p>
+<p><span class="math display">\[
+1\le\operatorname{Var}_\theta(T)\operatorname{Var}_\theta(U)
+=\operatorname{Var}_\theta(T)n I(\theta).
+\]</span></p>
+<p>This proves the Cramér–Rao lower bound <span class="math inline">\(\operatorname{Var}(T)\ge1/(nI(\theta))\)</span>. For Bernoulli data <span class="math inline">\(I(p)=1/[p(1-p)]\)</span> at interior <span class="math inline">\(p\)</span>. The sample proportion’s variance is exactly <span class="math inline">\(p(1-p)/n\)</span>, so it attains the bound.</p>
+<section id="large-sample-likelihood-theory" class="level3" data-number="11.5.1">
+<h3 data-number="11.5.1" class="anchored" data-anchor-id="large-sample-likelihood-theory"><span class="header-section-number">11.5.1</span> Large-sample likelihood theory</h3>
+<p>Under additional regularity (including identifiability, an interior true parameter, smoothness, suitable LLNs for derivatives, and a consistent interior MLE), the MLE satisfies</p>
+<p><span class="math display">\[
+\sqrt n(\widehat\theta-\theta_0)\xrightarrow d N(0,I(\theta_0)^{-1}).
+\]</span></p>
+<p>The score equation and a mean-value expansion give</p>
+<p><span class="math display">\[
+0=U_n(\theta_0)+\ell_n''(\theta_n^*)(\widehat\theta-\theta_0).
+\]</span></p>
+<p>By a CLT, <span class="math inline">\(U_n(\theta_0)/\sqrt n\xrightarrow d N(0,I(\theta_0))\)</span>. Under the derivative LLN, <span class="math inline">\(\ell_n''(\theta_n^*)/n\xrightarrow P-I(\theta_0)\)</span>. Divide the equation by <span class="math inline">\(\sqrt n\)</span> and apply Slutsky. This is the central argument; consistency and the derivative LLN themselves require the regular conditions just stated. Boundary and support-dependent examples warn against treating the asymptotic normal formula as universal.</p>
+</section>
+</section>
+<section id="practice-problems" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="practice-problems"><span class="header-section-number">11.6</span> Practice problems</h2>
+<p>Download <a href="../labs/11-practice.ipynb">practice notebook</a> or <a href="../labs/11-solutions.ipynb">worked notebook</a>.</p>
+<section id="exercise-1-estimate-a-count-rate" class="level3" data-number="11.6.1">
+<h3 data-number="11.6.1" class="anchored" data-anchor-id="exercise-1-estimate-a-count-rate"><span class="header-section-number">11.6.1</span> Exercise 1: Estimate a count rate</h3>
+<p>Observe counts <span class="math inline">\((2,4,3,0,6)\)</span> from independent Poisson windows. Derive the MLE and its variance in terms of the true rate. Estimate its standard error.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(s=15,n=5\)</span>. The derivative <span class="math inline">\(-5+15/\lambda\)</span> vanishes at <span class="math inline">\(\widehat\lambda=3\)</span>; the second derivative is negative. The estimator is unbiased with variance <span class="math inline">\(\lambda/5\)</span>. A plug-in standard error is <span class="math inline">\(\sqrt{3/5}\approx0.775\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-information-about-a-normal-mean" class="level3" data-number="11.6.2">
+<h3 data-number="11.6.2" class="anchored" data-anchor-id="exercise-2-information-about-a-normal-mean"><span class="header-section-number">11.6.2</span> Exercise 2: Information about a normal mean</h3>
+<p>For <span class="math inline">\(X\sim N(\mu,\sigma^2)\)</span> with known positive <span class="math inline">\(\sigma^2\)</span>, derive <span class="math inline">\(I(\mu)\)</span>. Show the sample mean attains the Cramér–Rao bound.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(u_\mu(X)=(X-\mu)/\sigma^2\)</span>. Its mean is zero, and its second moment is <span class="math inline">\(\sigma^2/\sigma^4=1/\sigma^2\)</span>. So the bound is <span class="math inline">\(\sigma^2/n\)</span>. The unbiased sample mean has exactly this variance.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-3-uniform-endpoints" class="level3" data-number="11.6.3">
+<h3 data-number="11.6.3" class="anchored" data-anchor-id="exercise-3-uniform-endpoints"><span class="header-section-number">11.6.3</span> Exercise 3: Uniform endpoints</h3>
+<p>Show that the unbiased endpoint estimator <span class="math inline">\((n+1)X_{(n)}/n\)</span> from the uniform <span class="math inline">\((0,\theta)\)</span> model is consistent, and compute its variance.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(M=X_{(n)}\)</span>. For <span class="math inline">\(0&lt;\epsilon&lt;\theta\)</span>, <span class="math inline">\(P(M&lt;\theta-\epsilon)=(1-\epsilon/\theta)^n\to0\)</span>, while <span class="math inline">\(M\le\theta\)</span> always. Thus <span class="math inline">\(M\to\theta\)</span> in probability and <span class="math inline">\((n+1)M/n\)</span> is consistent. Also <span class="math inline">\(E[M^k]=n\theta^k/(n+k)\)</span> by integration. Consequently <span class="math display">\[
+\operatorname{Var}\left(\frac{n+1}{n}M\right)
+=\frac{(n+1)^2}{n^2}\frac{n\theta^2}{n+2}-\theta^2
+=\frac{\theta^2}{n(n+2)}.
+\]</span> The usual information-bound argument fails because the support changes with <span class="math inline">\(\theta\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-4-see-bias-and-mse-python" class="level3" data-number="11.6.4">
+<h3 data-number="11.6.4" class="anchored" data-anchor-id="exercise-4-see-bias-and-mse-python"><span class="header-section-number">11.6.4</span> Exercise 4: See bias and MSE (Python)</h3>
+<p>Simulate 40,000 exponential samples of size four with rate two. Compare <span class="math inline">\(n/T\)</span> with <span class="math inline">\((n-1)/T\)</span> on empirical mean, variance and MSE. Which estimator has smaller bias? Which has smaller MSE here?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1101</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>n, rate <span class="op">=</span> <span class="dv">4</span>, <span class="dv">2</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> rng.exponential(<span class="dv">1</span><span class="op">/</span>rate, (<span class="dv">40_000</span>, n)).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> label, est <span class="kw">in</span> [(<span class="st">"MLE"</span>, n<span class="op">/</span>t), (<span class="st">"Unbiased"</span>, (n<span class="op">-</span><span class="dv">1</span>)<span class="op">/</span>t)]:</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(label, <span class="st">"bias"</span>, est.mean()<span class="op">-</span>rate, <span class="st">"variance"</span>, est.var(),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>          <span class="st">"MSE"</span>, np.mean((est<span class="op">-</span>rate)<span class="op">**</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The unbiased estimator has expected bias zero. For <span class="math inline">\(n&gt;2\)</span>, <span class="math inline">\(E[T^{-2}]=\lambda^2/[(n-1)(n-2)]\)</span>. Here the unbiased estimator has MSE <span class="math inline">\(\lambda^2/(n-2)=2\)</span>; the MLE has MSE <span class="math inline">\(4\)</span> at <span class="math inline">\(n=4,\lambda=2\)</span>. Monte Carlo approximates these values, with potentially substantial tail variation.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-5-numerically-maximize-a-likelihood-python" class="level3" data-number="11.6.5">
+<h3 data-number="11.6.5" class="anchored" data-anchor-id="exercise-5-numerically-maximize-a-likelihood-python"><span class="header-section-number">11.6.5</span> Exercise 5: Numerically maximize a likelihood (Python)</h3>
+<p>Generate 100 Bernoulli observations with probability .35. Maximize the log-likelihood numerically on <span class="math inline">\((0,1)\)</span> and compare with the sample proportion. Plot the likelihood relative to its maximum.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1102</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> rng.binomial(<span class="dv">1</span>, <span class="fl">.35</span>, <span class="dv">100</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>s, n <span class="op">=</span> x.<span class="bu">sum</span>(), x.size</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> loglik(p):</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> s<span class="op">*</span>np.log(p)<span class="op">+</span>(n<span class="op">-</span>s)<span class="op">*</span>np.log1p(<span class="op">-</span>p)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> p: <span class="op">-</span>loglik(p),</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                      bounds<span class="op">=</span>(<span class="fl">1e-8</span>,<span class="dv">1</span><span class="op">-</span><span class="fl">1e-8</span>), method<span class="op">=</span><span class="st">"bounded"</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> np.linspace(<span class="fl">.001</span>,<span class="fl">.999</span>,<span class="dv">400</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Numeric:"</span>, res.x, <span class="st">"Analytic:"</span>, x.mean())</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>plt.plot(g, np.exp(loglik(g)<span class="op">-</span>loglik(res.x)))</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>plt.axvline(res.x, color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Candidate p"</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Relative likelihood"</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> res.success <span class="kw">and</span> <span class="bu">abs</span>(res.x<span class="op">-</span>x.mean()) <span class="op">&lt;</span> <span class="fl">1e-5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Subtracting the maximal log-likelihood before exponentiating keeps the relative likelihood bounded by one and avoids underflow from a large product.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-6-compare-method-of-moments-and-mle-python" class="level3" data-number="11.6.6">
+<h3 data-number="11.6.6" class="anchored" data-anchor-id="exercise-6-compare-method-of-moments-and-mle-python"><span class="header-section-number">11.6.6</span> Exercise 6: Compare method-of-moments and MLE (Python)</h3>
+<p>Generate 500 gamma observations with shape 3 and rate 2. Compute the method-of-moments estimates and fit the gamma model using SciPy with location fixed at zero. Compare with the true values and evaluate both fitted CDFs on the data.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1103</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> rng.gamma(<span class="dv">3</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">2</span>, <span class="dv">500</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>m, v <span class="op">=</span> x.mean(), x.var()</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>a_mom, r_mom <span class="op">=</span> m<span class="op">*</span>m<span class="op">/</span>v, m<span class="op">/</span>v</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>a_mle, loc, scale_mle <span class="op">=</span> stats.gamma.fit(x, floc<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>r_mle <span class="op">=</span> <span class="dv">1</span><span class="op">/</span>scale_mle</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"MOM:"</span>, a_mom, r_mom, <span class="st">"MLE:"</span>, a_mle, r_mle)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> np.sort(x)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>plt.step(g, np.arange(<span class="dv">1</span>, x.size<span class="op">+</span><span class="dv">1</span>)<span class="op">/</span>x.size, label<span class="op">=</span><span class="st">"Empirical"</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>plt.plot(g, stats.gamma.cdf(g,a_mom,scale<span class="op">=</span><span class="dv">1</span><span class="op">/</span>r_mom), label<span class="op">=</span><span class="st">"MOM"</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>plt.plot(g, stats.gamma.cdf(g,a_mle,scale<span class="op">=</span><span class="dv">1</span><span class="op">/</span>r_mle), <span class="st">"--"</span>, label<span class="op">=</span><span class="st">"MLE"</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Both estimates fluctuate with the sample. Fixing location is essential because our model has support starting at zero. SciPy uses scale rather than rate, so invert the fitted scale.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/chaudharysk\.github\.io\/probability-and-statistics\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/10-sampling-simulation.html" class="pagination-link" aria-label="Sampling, statistics and simulation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sampling, statistics and simulation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/12-confidence-intervals.html" class="pagination-link" aria-label="Confidence intervals and the bootstrap">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Confidence intervals and the bootstrap</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Probability and Statistics · Shashikant Chaudhary</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/chaudharysk/probability-and-statistics/edit/main/chapters/11-estimation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/chaudharysk/probability-and-statistics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>An open online textbook · Built with Quarto</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

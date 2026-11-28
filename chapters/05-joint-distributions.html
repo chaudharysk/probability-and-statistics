@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Joint distributions and dependence – Probability and Statistics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/06-random-vectors.html" rel="next">
+<link href="../chapters/04-continuous-variables.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2d1a57745d3b0889ed414551caea52e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4c3b0e99e3307d35562d99a9fafa6869.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2d1a57745d3b0889ed414551caea52e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "/"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/book.css">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-joint-distributions.html">II. Dependence and transformations</a></li><li class="breadcrumb-item"><a href="../chapters/05-joint-distributions.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Joint distributions and dependence</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Probability and Statistics</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/chaudharysk/probability-and-statistics" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. Foundations of probability</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-probability-spaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Probability spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-conditioning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Conditioning, Bayes’ rule and independence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-discrete-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Discrete random variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-continuous-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous random variables</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. Dependence and transformations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-joint-distributions.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Joint distributions and dependence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-random-vectors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Random vectors and multivariate models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transformations and sums</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-generating-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Moments and generating functions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. From probability to inference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Convergence and limit theorems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-sampling-simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sampling, statistics and simulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Estimation and maximum likelihood</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-confidence-intervals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Confidence intervals and the bootstrap</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-hypothesis-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hypothesis testing and statistical power</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. Learning and stochastic models</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-bayesian-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian inference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-markov-chains.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Markov chains and dependent sequences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-regression-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Regression, classification and prediction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/formula-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mathematical reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/python-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Python reference and setup</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/practice-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Downloadable Python and mathematics labs</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#discrete-joint-and-marginal-laws" id="toc-discrete-joint-and-marginal-laws" class="nav-link active" data-scroll-target="#discrete-joint-and-marginal-laws"><span class="header-section-number">5.1</span> Discrete joint and marginal laws</a>
+  <ul class="collapse">
+  <li><a href="#worked-example-workload-and-queue-state" id="toc-worked-example-workload-and-queue-state" class="nav-link" data-scroll-target="#worked-example-workload-and-queue-state"><span class="header-section-number">5.1.1</span> Worked example: workload and queue state</a></li>
+  </ul></li>
+  <li><a href="#continuous-joint-densities" id="toc-continuous-joint-densities" class="nav-link" data-scroll-target="#continuous-joint-densities"><span class="header-section-number">5.2</span> Continuous joint densities</a>
+  <ul class="collapse">
+  <li><a href="#worked-example-a-triangular-support" id="toc-worked-example-a-triangular-support" class="nav-link" data-scroll-target="#worked-example-a-triangular-support"><span class="header-section-number">5.2.1</span> Worked example: a triangular support</a></li>
+  </ul></li>
+  <li><a href="#independence-of-random-variables" id="toc-independence-of-random-variables" class="nav-link" data-scroll-target="#independence-of-random-variables"><span class="header-section-number">5.3</span> Independence of random variables</a></li>
+  <li><a href="#covariance-and-correlation" id="toc-covariance-and-correlation" class="nav-link" data-scroll-target="#covariance-and-correlation"><span class="header-section-number">5.4</span> Covariance and correlation</a>
+  <ul class="collapse">
+  <li><a href="#worked-example-covariance-on-the-triangle" id="toc-worked-example-covariance-on-the-triangle" class="nav-link" data-scroll-target="#worked-example-covariance-on-the-triangle"><span class="header-section-number">5.4.1</span> Worked example: covariance on the triangle</a></li>
+  <li><a href="#zero-correlation-does-not-imply-independence" id="toc-zero-correlation-does-not-imply-independence" class="nav-link" data-scroll-target="#zero-correlation-does-not-imply-independence"><span class="header-section-number">5.4.2</span> Zero correlation does not imply independence</a></li>
+  </ul></li>
+  <li><a href="#conditional-expectation-and-total-variance" id="toc-conditional-expectation-and-total-variance" class="nav-link" data-scroll-target="#conditional-expectation-and-total-variance"><span class="header-section-number">5.5</span> Conditional expectation and total variance</a></li>
+  <li><a href="#python-experiment-joint-moments-from-a-simulation" id="toc-python-experiment-joint-moments-from-a-simulation" class="nav-link" data-scroll-target="#python-experiment-joint-moments-from-a-simulation"><span class="header-section-number">5.6</span> Python experiment: joint moments from a simulation</a></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems"><span class="header-section-number">5.7</span> Practice problems</a>
+  <ul class="collapse">
+  <li><a href="#exercise-1-the-queue-state-table" id="toc-exercise-1-the-queue-state-table" class="nav-link" data-scroll-target="#exercise-1-the-queue-state-table"><span class="header-section-number">5.7.1</span> Exercise 1: The queue-state table</a></li>
+  <li><a href="#exercise-2-a-second-triangular-model" id="toc-exercise-2-a-second-triangular-model" class="nav-link" data-scroll-target="#exercise-2-a-second-triangular-model"><span class="header-section-number">5.7.2</span> Exercise 2: A second triangular model</a></li>
+  <li><a href="#exercise-3-two-sources-of-uncertainty" id="toc-exercise-3-two-sources-of-uncertainty" class="nav-link" data-scroll-target="#exercise-3-two-sources-of-uncertainty"><span class="header-section-number">5.7.3</span> Exercise 3: Two sources of uncertainty</a></li>
+  <li><a href="#exercise-4-python-compute-conditional-models-with-matrices" id="toc-exercise-4-python-compute-conditional-models-with-matrices" class="nav-link" data-scroll-target="#exercise-4-python-compute-conditional-models-with-matrices"><span class="header-section-number">5.7.4</span> Exercise 4: Python — compute conditional models with matrices</a></li>
+  <li><a href="#exercise-5-python-demonstrate-dependence-with-zero-covariance" id="toc-exercise-5-python-demonstrate-dependence-with-zero-covariance" class="nav-link" data-scroll-target="#exercise-5-python-demonstrate-dependence-with-zero-covariance"><span class="header-section-number">5.7.5</span> Exercise 5: Python — demonstrate dependence with zero covariance</a></li>
+  <li><a href="#exercise-6-python-verify-total-variance" id="toc-exercise-6-python-verify-total-variance" class="nav-link" data-scroll-target="#exercise-6-python-verify-total-variance"><span class="header-section-number">5.7.6</span> Exercise 6: Python — verify total variance</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/chaudharysk/probability-and-statistics/edit/main/chapters/05-joint-distributions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/chaudharysk/probability-and-statistics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-joint-distributions.html">II. Dependence and transformations</a></li><li class="breadcrumb-item"><a href="../chapters/05-joint-distributions.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Joint distributions and dependence</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Joint distributions and dependence</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Observations collected together often tell us more than isolated measurements. In a computing system, duration and memory use may grow together, or a workload category may affect both. A joint distribution describes how two or more random variables vary simultaneously.</p>
+<section id="discrete-joint-and-marginal-laws" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="discrete-joint-and-marginal-laws"><span class="header-section-number">5.1</span> Discrete joint and marginal laws</h2>
+<p>For discrete <span class="math inline">\(X,Y\)</span>, the joint probability mass function is</p>
+<p><span class="math display">\[
+p_{X,Y}(x,y)=\Pr(X=x,Y=y),
+\quad \sum_x\sum_y p_{X,Y}(x,y)=1.
+\]</span></p>
+<p>Because the events indexed by <span class="math inline">\(y\)</span> partition <span class="math inline">\(\{X=x\}\)</span>,</p>
+<p><span class="math display">\[
+p_X(x)=\sum_y p_{X,Y}(x,y),\qquad
+p_Y(y)=\sum_x p_{X,Y}(x,y).
+\]</span></p>
+<p>These are the <strong>marginal distributions</strong>. Marginals discard information about the pairing of values. Many joint laws can share the same two marginal laws.</p>
+<p>When <span class="math inline">\(p_X(x)&gt;0\)</span>, the conditional PMF is</p>
+<p><span class="math display">\[
+p_{Y\mid X}(y\mid x)=\frac{p_{X,Y}(x,y)}{p_X(x)}.
+\]</span></p>
+<p>Its sum over <span class="math inline">\(y\)</span> is one. Conversely, <span class="math inline">\(p_{X,Y}(x,y)=p_X(x)p_{Y\mid X}(y\mid x)\)</span> reconstructs the joint law from a marginal and conditional model.</p>
+<section id="worked-example-workload-and-queue-state" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="worked-example-workload-and-queue-state"><span class="header-section-number">5.1.1</span> Worked example: workload and queue state</h3>
+<p>Let <span class="math inline">\(X\)</span> be the number of priority tasks (0, 1, or 2) in a short window, and <span class="math inline">\(Y\)</span> indicate whether the queue is busy (0 or 1). Consider the following joint distribution:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(X\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(Y=0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(Y=1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p_X(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td style="text-align: right;">.28</td>
+<td style="text-align: right;">.07</td>
+<td style="text-align: right;">.35</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: right;">.22</td>
+<td style="text-align: right;">.18</td>
+<td style="text-align: right;">.40</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td style="text-align: right;">.05</td>
+<td style="text-align: right;">.20</td>
+<td style="text-align: right;">.25</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(p_Y(y)\)</span></td>
+<td style="text-align: right;">.55</td>
+<td style="text-align: right;">.45</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>The probability of a busy queue conditional on two priority tasks is <span class="math inline">\(0.20/0.25=0.8\)</span>. Conditional on a busy queue, the probability of two priority tasks is <span class="math inline">\(0.20/0.45=4/9\)</span>. These are different conditional laws. For example, the expected number of priority tasks when busy is</p>
+<p><span class="math display">\[
+\operatorname{E}[X\mid Y=1]
+=\frac{0(0.07)+1(0.18)+2(0.20)}{0.45}
+=\frac{58}{45}\approx1.289.
+\]</span></p>
+<p>The unconditional mean is <span class="math inline">\(0.40+2(0.25)=0.90\)</span>. The conditional model provides a sharper description of a busy window.</p>
+</section>
+</section>
+<section id="continuous-joint-densities" class="level2 page-columns page-full" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="continuous-joint-densities"><span class="header-section-number">5.2</span> Continuous joint densities</h2>
+<p>An absolutely continuous two-dimensional distribution has joint density <span class="math inline">\(f_{X,Y}(x,y)\ge0\)</span> with <span class="math inline">\(\int_{\mathbb R^2}f_{X,Y}(x,y)\,dx\,dy=1\)</span>. For a measurable region <span class="math inline">\(R\)</span>,</p>
+<p><span class="math display">\[
+\Pr((X,Y)\in R)=\iint_R f_{X,Y}(x,y)\,dx\,dy.
+\]</span></p>
+<p>The joint CDF is <span class="math inline">\(F_{X,Y}(x,y)=\Pr(X\le x,Y\le y)\)</span>. When the density is continuous, differentiating this CDF with respect to both coordinates recovers the joint density. The marginal densities are</p>
+<p><span class="math display">\[
+f_X(x)=\int_{\mathbb R} f_{X,Y}(x,y)\,dy,\qquad
+f_Y(y)=\int_{\mathbb R} f_{X,Y}(x,y)\,dx.
+\]</span></p>
+<p>Conditional density, at <span class="math inline">\(x\)</span> with <span class="math inline">\(f_X(x)&gt;0\)</span>, is given by</p>
+<p><span class="math display">\[
+f_{Y\mid X}(y\mid x)=\frac{f_{X,Y}(x,y)}{f_X(x)}.
+\]</span></p>
+<p>Strictly speaking, conditioning on <span class="math inline">\(X=x\)</span> is not ordinary division by <span class="math inline">\(\Pr(X=x)\)</span>, which is zero. The density ratio describes a conditional law that integrates against the marginal to recover joint probabilities. For regular densities it can also be understood as the limit of conditioning on shorter and shorter intervals around <span class="math inline">\(x\)</span>.</p>
+<section id="worked-example-a-triangular-support" class="level3 page-columns page-full" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="worked-example-a-triangular-support"><span class="header-section-number">5.2.1</span> Worked example: a triangular support</h3>
+<p>Suppose a normalized completion time <span class="math inline">\(X\)</span> and a normalized intermediate time <span class="math inline">\(Y\)</span> obey <span class="math inline">\(0&lt;Y&lt;X&lt;1\)</span> with constant joint density <span class="math inline">\(c\)</span> on that region. Normalize by integrating with the correct limits:</p>
+<p><span class="math display">\[
+1=c\int_0^1\int_0^xdy\,dx
+=c\int_0^1x\,dx=\frac c2.
+\]</span></p>
+<p>Thus <span class="math inline">\(c=2\)</span>. The marginals (within <span class="math inline">\((0,1)\)</span>) are</p>
+<p><span class="math display">\[
+f_X(x)=\int_0^x2dy=2x,\qquad
+f_Y(y)=\int_y^12dx=2(1-y).
+\]</span></p>
+<p>For fixed <span class="math inline">\(X=x\)</span>, the conditional density of <span class="math inline">\(Y\)</span> is <span class="math inline">\(1/x\)</span> on <span class="math inline">\((0,x)\)</span>; that is, <span class="math inline">\(Y\mid X=x\sim U(0,x)\)</span>. Therefore <span class="math inline">\(\operatorname{E}[Y\mid X=x]=x/2\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/05-joint-support.png" class="img-fluid figure-img" alt="Uniform joint density on the triangle y less than x between zero and one; side panels show the increasing marginal density of X and decreasing marginal density of Y."></p>
+<figcaption>The triangular support and marginal densities.</figcaption>
+</figure>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Draw the support before integrating. In a nonrectangular region, the inner limits generally depend on the outer coordinate. For the triangle, integrating <span class="math inline">\(x\)</span> first requires <span class="math inline">\(y&lt;x&lt;1\)</span>.</p>
+</div></div><p>To calculate <span class="math inline">\(\Pr(Y&lt;X/2)\)</span>, integrate over the smaller triangle:</p>
+<p><span class="math display">\[
+\Pr(Y&lt;X/2)=\int_0^1\int_0^{x/2}2\,dy\,dx
+=\int_0^1x\,dx=\frac12.
+\]</span></p>
+<p>The same answer follows from the conditional uniform law, <span class="math inline">\(\Pr(Y&lt;x/2\mid X=x)=1/2\)</span> for every admissible <span class="math inline">\(x\)</span>.</p>
+</section>
+</section>
+<section id="independence-of-random-variables" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="independence-of-random-variables"><span class="header-section-number">5.3</span> Independence of random variables</h2>
+<p><span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent if all events defined from one variable are independent of all events defined from the other. For discrete variables this is equivalent to <span class="math inline">\(p_{X,Y}(x,y)=p_X(x)p_Y(y)\)</span> for all support points. For absolutely continuous variables it is equivalent to the factorization <span class="math inline">\(f_{X,Y}(x,y)=f_X(x)f_Y(y)\)</span> almost everywhere.</p>
+<p>The forward direction follows by applying independence to elementary events or joint CDFs. Conversely, summing or integrating the factored law over a rectangle <span class="math inline">\(A\times B\)</span> gives <span class="math inline">\(\Pr(X\in A)\Pr(Y\in B)\)</span>.</p>
+<p>The triangular model cannot be independent: both marginals are positive throughout <span class="math inline">\((0,1)\)</span>, but the joint density vanishes when <span class="math inline">\(y&gt;x\)</span>. Independence would require positive joint density throughout the square.</p>
+<p>If <span class="math inline">\(X,Y\)</span> are independent and <span class="math inline">\(g(X),h(Y)\)</span> integrable, the product of expectations factorizes:</p>
+<p><span class="math display">\[
+\operatorname{E}[g(X)h(Y)]
+=\operatorname{E}[g(X)]\operatorname{E}[h(Y)].
+\]</span></p>
+<p>This follows by summing or integrating the product of the two marginal functions. It is more general than the identity for <span class="math inline">\(XY\)</span>.</p>
+</section>
+<section id="covariance-and-correlation" class="level2 page-columns page-full" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="covariance-and-correlation"><span class="header-section-number">5.4</span> Covariance and correlation</h2>
+<p>Suppose <span class="math inline">\(X,Y\)</span> have finite second moments. Define</p>
+<p><span class="math display">\[
+\operatorname{Cov}(X,Y)=
+\operatorname{E}[(X-\mu_X)(Y-\mu_Y)]
+=\operatorname{E}[XY]-\mu_X\mu_Y.
+\]</span></p>
+<p>Covariance is symmetric and bilinear; for example <span class="math inline">\(\operatorname{Cov}(aX+b,cY+d)=ac\operatorname{Cov}(X,Y)\)</span>. For nonzero standard deviations the Pearson correlation is</p>
+<p><span class="math display">\[
+\rho_{X,Y}=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}.
+\]</span></p>
+<p>To prove <span class="math inline">\(|\rho|\le1\)</span>, let <span class="math inline">\(U=(X-\mu_X)/\sigma_X\)</span> and <span class="math inline">\(V=(Y-\mu_Y)/\sigma_Y\)</span>. Since <span class="math inline">\(\operatorname{E}U^2=\operatorname{E}V^2=1\)</span>, the nonnegative variance of <span class="math inline">\(U\pm V\)</span> yields <span class="math inline">\(0\le2\pm2\operatorname{E}[UV]\)</span>. Thus <span class="math inline">\(-1\le\rho\le1\)</span>. Perfect correlation (absolute value one) occurs exactly when the centered variables are proportional almost surely.</p>
+<p>Expanding the square of a centered sum yields</p>
+<p><span class="math display">\[
+\operatorname{Var}(aX+bY)
+=a^2\operatorname{Var}(X)+b^2\operatorname{Var}(Y)
++2ab\operatorname{Cov}(X,Y).
+\]</span></p>
+<p>For <span class="math inline">\(n\)</span> variables, expansion yields all pairwise covariance terms:</p>
+<p><span class="math display">\[
+\operatorname{Var}\left(\sum_i X_i\right)
+=\sum_i\operatorname{Var}(X_i)
++2\sum_{i&lt;j}\operatorname{Cov}(X_i,X_j).
+\]</span></p>
+<p>Independent variables with finite moments have zero covariance, so independence is sufficient for additive variance. It is not necessary: uncorrelated variables also have additive variance.</p>
+<section id="worked-example-covariance-on-the-triangle" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="worked-example-covariance-on-the-triangle"><span class="header-section-number">5.4.1</span> Worked example: covariance on the triangle</h3>
+<p>For the triangle above, <span class="math inline">\(\operatorname{E}X=2/3\)</span>, <span class="math inline">\(\operatorname{E}Y=1/3\)</span>, and both marginal variances equal <span class="math inline">\(1/18\)</span>. Calculate the mixed moment:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{E}[XY]
+&amp;=\int_0^1\int_0^x 2xy\,dy\,dx\\
+&amp;=\int_0^1x^3dx=\frac14.
+\end{aligned}
+\]</span></p>
+<p>The covariance is <span class="math inline">\(1/4-2/9=1/36\)</span> and the correlation is <span class="math inline">\(1/2\)</span>.</p>
+</section>
+<section id="zero-correlation-does-not-imply-independence" class="level3 page-columns page-full" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="zero-correlation-does-not-imply-independence"><span class="header-section-number">5.4.2</span> Zero correlation does not imply independence</h3>
+<p>Let <span class="math inline">\(X\sim U(-1,1)\)</span> and <span class="math inline">\(Y=X^2\)</span>. Since <span class="math inline">\(X\)</span> is symmetric, <span class="math inline">\(\operatorname{E}X=\operatorname{E}X^3=0\)</span>. Hence <span class="math inline">\(\operatorname{Cov}(X,Y)=0\)</span>. But <span class="math inline">\(Y\)</span> is completely determined by <span class="math inline">\(X\)</span>, so independence is impossible. For instance, the events <span class="math inline">\(|X|&lt;1/2\)</span> and <span class="math inline">\(Y&lt;1/4\)</span> are identical and each has probability <span class="math inline">\(1/2\)</span>; their intersection has probability <span class="math inline">\(1/2\)</span>, not <span class="math inline">\(1/4\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/05-zero-correlation.png" class="img-fluid figure-img" alt="Scatter plot of Y equal to X squared for a symmetric uniform X, showing the U-shaped relation despite zero correlation."></p>
+<figcaption>A nonlinear deterministic relationship can have zero Pearson correlation.</figcaption>
+</figure>
+</div>
+<div class="page-columns page-full"><p></p><div class="no-row-height column-margin column-container"><span class="margin-aside">Correlation measures linear association, while independence rules out every form of statistical dependence. A scatterplot can reveal curvature that a single correlation coefficient misses.</span></div></div>
+</section>
+</section>
+<section id="conditional-expectation-and-total-variance" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="conditional-expectation-and-total-variance"><span class="header-section-number">5.5</span> Conditional expectation and total variance</h2>
+<p>For a discrete or continuous conditional model, define <span class="math inline">\(m(x)=\operatorname{E}[Y\mid X=x]\)</span> by summing or integrating <span class="math inline">\(y\)</span> against the conditional law. The quantity <span class="math inline">\(\operatorname{E}[Y\mid X]\)</span> is the random variable <span class="math inline">\(m(X)\)</span>, not just one number.</p>
+<p>The <strong>law of total expectation</strong> (tower property) states</p>
+<p><span class="math display">\[
+\operatorname{E}Y=\operatorname{E}\{\operatorname{E}[Y\mid X]\}.
+\]</span></p>
+<p>For densities, multiply the inner integral by <span class="math inline">\(f_X(x)\)</span> and integrate:</p>
+<p><span class="math display">\[
+\int\left[\int y f_{Y\mid X}(y\mid x)dy\right]f_X(x)dx
+=\iint y f_{X,Y}(x,y)\,dy\,dx=\operatorname{E}Y.
+\]</span></p>
+<p>For finite second moments, the <strong>law of total variance</strong> is</p>
+<p><span class="math display">\[
+\operatorname{Var}(Y)=
+\operatorname{E}[\operatorname{Var}(Y\mid X)]
++\operatorname{Var}(\operatorname{E}[Y\mid X]).
+\]</span></p>
+<p><strong>Proof.</strong> Write <span class="math inline">\(Y-\operatorname{E}Y=(Y-m(X))+(m(X)-\operatorname{E}Y)\)</span>. The expectation of the cross product vanishes because <span class="math inline">\(\operatorname{E}[Y-m(X)\mid X]=0\)</span>. The first squared term has expectation <span class="math inline">\(\operatorname{E}[\operatorname{Var}(Y\mid X)]\)</span>, and the second is <span class="math inline">\(\operatorname{Var}(m(X))\)</span> by the tower property.</p>
+<p>For the triangular model, <span class="math inline">\(\operatorname{Var}(Y\mid X=x)=x^2/12\)</span>. Since <span class="math inline">\(\operatorname{E}X^2=1/2\)</span>, the within-condition component is <span class="math inline">\(1/24\)</span>. The between-condition component is <span class="math inline">\(\operatorname{Var}(X/2)=1/72\)</span>, and their sum is <span class="math inline">\(1/18\)</span>. This is a useful template for separating measurement uncertainty from variation in the environments where measurements are collected.</p>
+</section>
+<section id="python-experiment-joint-moments-from-a-simulation" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="python-experiment-joint-moments-from-a-simulation"><span class="header-section-number">5.6</span> Python experiment: joint moments from a simulation</h2>
+<p>The triangle can be sampled by drawing two independent uniforms, setting <span class="math inline">\(X=\max(U,V)\)</span> and <span class="math inline">\(Y=\min(U,V)\)</span>. The two possible orderings each have original density one and map to the same triangle, yielding density two.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">505</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> rng.random((<span class="dv">150_000</span>,<span class="dv">2</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> u.<span class="bu">max</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> u.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Means:"</span>, x.mean(), y.mean())</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Covariance:"</span>, np.cov(x,y,ddof<span class="op">=</span><span class="dv">0</span>)[<span class="dv">0</span>,<span class="dv">1</span>])</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Correlation:"</span>, np.corrcoef(x,y)[<span class="dv">0</span>,<span class="dv">1</span>])</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"P(Y &lt; X/2):"</span>, (y<span class="op">&lt;</span>x<span class="op">/</span><span class="dv">2</span>).mean())</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">abs</span>(np.corrcoef(x,y)[<span class="dv">0</span>,<span class="dv">1</span>]<span class="op">-</span><span class="fl">.5</span>)<span class="op">&lt;</span><span class="fl">.02</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="practice-problems" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="practice-problems"><span class="header-section-number">5.7</span> Practice problems</h2>
+<p>Download the <a href="../labs/05-practice.ipynb">practice notebook</a> or <a href="../labs/05-solutions.ipynb">worked notebook</a>.</p>
+<section id="exercise-1-the-queue-state-table" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="exercise-1-the-queue-state-table"><span class="header-section-number">5.7.1</span> Exercise 1: The queue-state table</h3>
+<p>Use the discrete table in this chapter. Calculate <span class="math inline">\(\operatorname{E}Y\)</span>, <span class="math inline">\(\operatorname{E}[XY]\)</span>, <span class="math inline">\(\operatorname{Cov}(X,Y)\)</span>, and <span class="math inline">\(\operatorname{Var}(X+2Y)\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\operatorname{E}Y=.45\)</span>, and <span class="math inline">\(\operatorname{E}[XY]=1(.18)+2(.20)=.58\)</span>. Covariance is <span class="math inline">\(.58-.90(.45)=.175\)</span>. <span class="math inline">\(\operatorname{E}X^2=.40+4(.25)=1.4\)</span>, so <span class="math inline">\(\operatorname{Var}(X)=.59\)</span> and <span class="math inline">\(\operatorname{Var}(Y)=.45(.55)=.2475\)</span>. The required variance is <span class="math inline">\(.59+4(.2475)+4(.175)=2.28\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-a-second-triangular-model" class="level3" data-number="5.7.2">
+<h3 data-number="5.7.2" class="anchored" data-anchor-id="exercise-2-a-second-triangular-model"><span class="header-section-number">5.7.2</span> Exercise 2: A second triangular model</h3>
+<p>Let <span class="math inline">\(f(x,y)=c\)</span> for <span class="math inline">\(x\ge0\)</span>, <span class="math inline">\(y\ge0\)</span>, <span class="math inline">\(x+y\le2\)</span>, and zero outside. Find <span class="math inline">\(c\)</span>, <span class="math inline">\(f_X(x)\)</span>, <span class="math inline">\(f_{Y\mid X}(y\mid x)\)</span>, and <span class="math inline">\(\operatorname{E}[Y\mid X=x]\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The region has area <span class="math inline">\(\int_0^2(2-x)dx=2\)</span>, so <span class="math inline">\(c=1/2\)</span>. For <span class="math inline">\(0&lt;x&lt;2\)</span>, <span class="math inline">\(f_X(x)=(2-x)/2\)</span> and <span class="math inline">\(Y\mid X=x\sim U(0,2-x)\)</span>, giving conditional density <span class="math inline">\(1/(2-x)\)</span> on the appropriate interval and conditional mean <span class="math inline">\((2-x)/2\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-3-two-sources-of-uncertainty" class="level3" data-number="5.7.3">
+<h3 data-number="5.7.3" class="anchored" data-anchor-id="exercise-3-two-sources-of-uncertainty"><span class="header-section-number">5.7.3</span> Exercise 3: Two sources of uncertainty</h3>
+<p>Let <span class="math inline">\(X\sim\operatorname{Bernoulli}(0.3)\)</span> and <span class="math inline">\(Y\mid X=x\sim N(2+4x,3^2)\)</span>. Find the unconditional mean and variance.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The mean is <span class="math inline">\(2+4(0.3)=3.2\)</span>. The conditional variance is 9 for both values of <span class="math inline">\(X\)</span>, and the conditional-mean variance is <span class="math inline">\(16(0.3)(0.7)=3.36\)</span>. Total variance is <span class="math inline">\(9+3.36=12.36\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-4-python-compute-conditional-models-with-matrices" class="level3" data-number="5.7.4">
+<h3 data-number="5.7.4" class="anchored" data-anchor-id="exercise-4-python-compute-conditional-models-with-matrices"><span class="header-section-number">5.7.4</span> Exercise 4: Python — compute conditional models with matrices</h3>
+<p>Use the workload table. In NumPy compute the row and column marginals, both conditional tables, the means, covariance, and correlation. Verify the law of total expectation for <span class="math inline">\(X\)</span> conditioned on <span class="math inline">\(Y\)</span>. Simulate jointly by sampling flattened cells according to their masses.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Row normalization gives the conditional distribution of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span>; column normalization gives that of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y\)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> np.array([[<span class="fl">.28</span>,<span class="fl">.07</span>],[<span class="fl">.22</span>,<span class="fl">.18</span>],[<span class="fl">.05</span>,<span class="fl">.20</span>]])</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="dv">3</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.arange(<span class="dv">2</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>px, py <span class="op">=</span> p.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>), p.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>yp <span class="op">=</span> p<span class="op">/</span>px[:,<span class="va">None</span>]</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>xp <span class="op">=</span> p<span class="op">/</span>py[<span class="va">None</span>,:]</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>ex, ey <span class="op">=</span> x<span class="op">@</span>px, y<span class="op">@</span>py</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> x<span class="op">@</span>p<span class="op">@</span>y<span class="op">-</span>ex<span class="op">*</span>ey</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>vx, vy <span class="op">=</span> ((x<span class="op">-</span>ex)<span class="op">**</span><span class="dv">2</span>)<span class="op">@</span>px, ((y<span class="op">-</span>ey)<span class="op">**</span><span class="dv">2</span>)<span class="op">@</span>py</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Y|X:"</span>, yp, <span class="st">"X|Y:"</span>, xp, sep<span class="op">=</span><span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Means, covariance, correlation:"</span>, ex, ey, cov, cov<span class="op">/</span>np.sqrt(vx<span class="op">*</span>vy))</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.isclose((x<span class="op">@</span>xp)<span class="op">@</span>py,ex)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">512</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>idx <span class="op">=</span> rng.choice(p.size,size<span class="op">=</span><span class="dv">150_000</span>,p<span class="op">=</span>p.ravel())</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>a,b <span class="op">=</span> np.unravel_index(idx,p.shape)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">abs</span>(np.cov(a,b,ddof<span class="op">=</span><span class="dv">0</span>)[<span class="dv">0</span>,<span class="dv">1</span>]<span class="op">-</span>cov)<span class="op">&lt;</span><span class="fl">.01</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-5-python-demonstrate-dependence-with-zero-covariance" class="level3" data-number="5.7.5">
+<h3 data-number="5.7.5" class="anchored" data-anchor-id="exercise-5-python-demonstrate-dependence-with-zero-covariance"><span class="header-section-number">5.7.5</span> Exercise 5: Python — demonstrate dependence with zero covariance</h3>
+<p>Generate 100,000 values <span class="math inline">\(X\sim U(-1,1)\)</span>, set <span class="math inline">\(Y=X^2\)</span>. Calculate Pearson correlation, draw a scatter plot, and calculate the probabilities of <span class="math inline">\(A=\{|X|&lt;0.5\}\)</span>, <span class="math inline">\(B=\{Y&lt;0.25\}\)</span> and their intersection. Explain why a correlation-based test alone would not justify independence.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The exact correlation is zero, but the two events are equal.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">514</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">100_000</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x<span class="op">*</span>x</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> np.<span class="bu">abs</span>(x)<span class="op">&lt;</span><span class="fl">.5</span>, y<span class="op">&lt;</span><span class="fl">.25</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Correlation:"</span>, np.corrcoef(x,y)[<span class="dv">0</span>,<span class="dv">1</span>])</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Joint:"</span>, (a<span class="op">&amp;</span>b).mean(), <span class="st">"independent product:"</span>, a.mean()<span class="op">*</span>b.mean())</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.array_equal(a,b)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">abs</span>(np.corrcoef(x,y)[<span class="dv">0</span>,<span class="dv">1</span>])<span class="op">&lt;</span><span class="fl">.02</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>plt.scatter(x[:<span class="dv">3000</span>],y[:<span class="dv">3000</span>],s<span class="op">=</span><span class="dv">9</span>,alpha<span class="op">=</span><span class="fl">.35</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"X"</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Y = X squared"</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The joint is near 0.5 and the product near 0.25. Pearson correlation captures linear association; it cannot detect every nonlinear dependence.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-6-python-verify-total-variance" class="level3" data-number="5.7.6">
+<h3 data-number="5.7.6" class="anchored" data-anchor-id="exercise-6-python-verify-total-variance"><span class="header-section-number">5.7.6</span> Exercise 6: Python — verify total variance</h3>
+<p>Simulate the mixture from Exercise 3 and estimate the two components of total variance separately. Compare their sum to the sample variance and to the exact 12.36.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">515</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">200_000</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> rng.random(n)<span class="op">&lt;</span><span class="fl">.3</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> rng.normal(<span class="dv">2</span><span class="op">+</span><span class="dv">4</span><span class="op">*</span>x,<span class="dv">3</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> np.array([(x<span class="op">==</span>i).mean() <span class="cf">for</span> i <span class="kw">in</span> (<span class="dv">0</span>,<span class="dv">1</span>)])</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>means <span class="op">=</span> np.array([y[x<span class="op">==</span>i].mean() <span class="cf">for</span> i <span class="kw">in</span> (<span class="dv">0</span>,<span class="dv">1</span>)])</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>variances <span class="op">=</span> np.array([y[x<span class="op">==</span>i].var() <span class="cf">for</span> i <span class="kw">in</span> (<span class="dv">0</span>,<span class="dv">1</span>)])</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>within <span class="op">=</span> weights<span class="op">@</span>variances</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>between <span class="op">=</span> weights<span class="op">@</span>((means<span class="op">-</span>weights<span class="op">@</span>means)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Within"</span>,within,<span class="st">"Between"</span>,between,<span class="st">"Total"</span>,y.var())</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.isclose(within<span class="op">+</span>between,y.var())</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">abs</span>(y.var()<span class="op">-</span><span class="fl">12.36</span>)<span class="op">&lt;</span><span class="fl">.15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With population-denominator sample variances, the decomposition is an exact algebraic identity for the empirical distribution as well.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/chaudharysk\.github\.io\/probability-and-statistics\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/04-continuous-variables.html" class="pagination-link" aria-label="Continuous random variables">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous random variables</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/06-random-vectors.html" class="pagination-link" aria-label="Random vectors and multivariate models">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Random vectors and multivariate models</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Probability and Statistics · Shashikant Chaudhary</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/chaudharysk/probability-and-statistics/edit/main/chapters/05-joint-distributions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/chaudharysk/probability-and-statistics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>An open online textbook · Built with Quarto</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -11,6 +11,7 @@ from build_labs import extract_exercises
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "_book"
+SUPPORT_URL = "https://buymeacoffee.com/appliedai"
 
 
 class Document(HTMLParser):
@@ -53,6 +54,19 @@ def main():
         assert "quarto-margin-sidebar" in doc.ids, f"No margin navigation in {rel}"
         assert doc.has_class("page-navigation"), f"No previous/next navigation in {rel}"
         assert '"location": "sidebar"' in html and '"type": "textbox"' in html
+        support_links = doc.select("a", href=SUPPORT_URL)
+        assert any("quarto-navigation-tool" in a.get("class", "").split()
+                   and a.get("aria-label") == "Buy me a coffee" for a in support_links), (
+            f"Missing accessible sidebar support link in {rel}"
+        )
+        assert any("book-support-footer" in a.get("class", "").split()
+                   for a in support_links), f"Missing footer support link in {rel}"
+        if src.name == "index.qmd":
+            assert doc.has_class("book-support-card")
+            assert any("book-support-button" in a.get("class", "").split()
+                       for a in support_links), "Missing homepage support button"
+            assert any("assets/support/buy-me-a-coffee.png" in a.get("src", "")
+                       for a in doc.select("img")), "Missing homepage support QR code"
         assert "{mermaid}" not in html and "??sec-" not in html, f"Unrendered markup in {rel}"
         assert not re.search(r"\?{2,}sec-",html), f"Unresolved cross-reference in {rel}"
         for attr in doc.select("img"):
@@ -128,9 +142,11 @@ def main():
         for original in originals:
             rendered = BOOK / dirname / original.name
             assert rendered.read_bytes() == original.read_bytes(), f"Stale or missing resource {rendered}"
+    qr = Path("assets/support/buy-me-a-coffee.png")
+    assert (BOOK / qr).read_bytes() == (ROOT / qr).read_bytes()
     print(f"PASS: {len(pages)} HTML pages, {len(search)} indexed sections, "
           "all internal links, 20 figures, 32 notebooks, MathJax, Mermaid, copy buttons, "
-          "chapter navigation, margin notes, and initially collapsed solutions.")
+          "chapter navigation, margin notes, initially collapsed solutions, and the support links and QR.")
 
 
 if __name__ == "__main__":

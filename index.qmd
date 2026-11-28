@@ -109,3 +109,21 @@ logarithm unless a base is explicitly stated.[^notation]
 ---
 
 Start with [Chapter 1: Probability spaces](chapters/01-probability-spaces.qmd).
+
+## Support this book
+
+:::: {.book-support-card}
+::: {.book-support-copy}
+**Help keep this resource growing.**
+
+The book is free for everyone to read. If it has helped you learn something new, you can support the work behind it with a coffee. Thank you for reading and learning along with me.
+
+[Buy me a coffee](https://buymeacoffee.com/appliedai){.book-support-button target="_blank" rel="noopener noreferrer"}
+:::
+
+::: {.book-support-qr}
+[![](assets/support/buy-me-a-coffee.png){width="148px" fig-alt="Scan this QR code to open the Buy Me a Coffee page"}](https://buymeacoffee.com/appliedai){target="_blank" rel="noopener noreferrer"}
+
+[Scan to support]{.book-support-caption}
+:::
+::::

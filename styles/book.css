@@ -2,6 +2,10 @@
 :root {
   --book-accent: #19636b;
   --book-rule: #dce4e7;
+  --book-support-bg: #fcfaf4;
+  --book-support-border: #eadfc5;
+  --book-support-muted: #657078;
+  --book-coffee-accent: #94601c;
 }
 
 main.content {
@@ -114,14 +118,106 @@ figcaption {
   max-width: 70ch;
 }
 
+#quarto-sidebar a.quarto-navigation-tool[href="https://buymeacoffee.com/appliedai"] {
+  color: var(--book-coffee-accent);
+}
+
+.book-support-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.2rem 1.4rem;
+  margin: 1rem 0 1.8rem;
+  background: var(--book-support-bg);
+  border: 1px solid var(--book-support-border);
+  border-radius: 12px;
+}
+
+.book-support-copy > p {
+  margin-bottom: .7rem;
+}
+
+.book-support-copy > p:last-child, .book-support-qr > p:last-child {
+  margin-bottom: 0;
+}
+
+main.content a.book-support-button {
+  display: inline-block;
+  padding: .46rem .9rem;
+  border: 1px solid #d2ae55;
+  border-radius: 6px;
+  background: #f5d883;
+  color: #30281b;
+  font-weight: 650;
+  font-size: .91rem;
+  text-decoration: none;
+}
+
+main.content a.book-support-button:hover,
+main.content a.book-support-button:focus-visible {
+  background: #f0c968;
+  color: #30281b;
+  text-decoration: underline;
+}
+
+.book-support-qr {
+  padding-left: 1rem;
+  border-left: 1px solid var(--book-support-border);
+  text-align: center;
+}
+
+.book-support-qr img {
+  width: 148px;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #eadfc5;
+  border-radius: 7px;
+  background: white;
+  image-rendering: pixelated;
+}
+
+.book-support-qr > p {
+  margin-bottom: .28rem;
+}
+
+.book-support-caption {
+  display: inline-block;
+  font-size: .77rem;
+  letter-spacing: .025em;
+  color: var(--book-support-muted);
+}
+
+.nav-footer a.book-support-footer {
+  color: var(--book-coffee-accent);
+  font-weight: 600;
+}
+
 body.quarto-dark {
   --book-accent: #80d2ce;
   --book-rule: #3d525a;
+  --book-support-bg: #283137;
+  --book-support-border: #53616a;
+  --book-support-muted: #c0cbd0;
+  --book-coffee-accent: #f5d883;
 }
 
 @media (max-width: 767px) {
   main.content {
     font-size: .98rem;
     line-height: 1.65;
+  }
+}
+
+@media (max-width: 560px) {
+  .book-support-card {
+    grid-template-columns: 1fr;
+    gap: .9rem;
+    padding: 1.1rem;
+  }
+  .book-support-qr {
+    padding: .8rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--book-support-border);
   }
 }

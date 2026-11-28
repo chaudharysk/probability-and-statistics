@@ -13,6 +13,7 @@ from matplotlib.patches import Circle, Polygon, Rectangle
 import numpy as np
 from scipy import stats
 from scipy.special import expit
+import qrcode
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -426,6 +427,19 @@ def logistic():
     save(fig,"16-logistic.png")
 
 
+def support_qr():
+    """A standards-compliant, high-contrast QR with a full four-module quiet zone."""
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,
+                      box_size=12, border=4)
+    qr.add_data("https://buymeacoffee.com/appliedai")
+    qr.make(fit=True)
+    target = OUT / "support" / "buy-me-a-coffee.png"
+    target.parent.mkdir(exist_ok=True)
+    image = qr.make_image(fill_color="#253746", back_color="white").get_image()
+    image.convert("RGB").save(target, optimize=True)
+    print(f"  support/{target.name}")
+
+
 if __name__ == "__main__":
     for generate in [
         model_and_data, event_operations, bayes_update, pmf_cdf, density_cdf,
@@ -434,4 +448,5 @@ if __name__ == "__main__":
         confidence_coverage, power, posterior, markov, regression, logistic,
     ]:
         generate()
-    print("Generated 20 original figures.")
+    support_qr()
+    print("Generated 20 original figures and 1 support QR code.")

@@ -25,10 +25,16 @@ book:
     background: light
     border: true
     collapse-level: 2
+    tools:
+      - icon: cup-hot
+        text: "Buy me a coffee"
+        href: https://buymeacoffee.com/appliedai
+        target: _blank
+        rel: noopener noreferrer
   page-navigation: true
   page-footer:
     left: "Probability and Statistics · Shashikant Chaudhary"
-    right: "An open online textbook · Built with Quarto"
+    right: 'Built with Quarto · [Buy me a coffee](https://buymeacoffee.com/appliedai){.book-support-footer target="_blank" rel="noopener noreferrer"}'
     border: true
   chapters:
     - index.qmd

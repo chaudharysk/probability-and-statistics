@@ -14,6 +14,8 @@ import sys
 import traceback
 
 import yaml
+from PIL import Image
+import zxingcpp
 
 os.environ.setdefault("MPLBACKEND", "Agg")
 import matplotlib
@@ -23,6 +25,7 @@ from build_labs import CALLOUT, PYTHON, extract_exercises
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SUPPORT_URL = "https://buymeacoffee.com/appliedai"
 plt.show = lambda *args, **kwargs: None  # Retain graph creation; never open a GUI in CI.
 
 
@@ -114,10 +117,15 @@ def main():
         for name, line, error, output in failures:
             print(f"\nFAILED {name}:{line}\n{error}\n{output}", file=sys.stderr)
         raise SystemExit(1)
-    assert len(figs) == 20
+    qr = ROOT / "assets" / "support" / "buy-me-a-coffee.png"
+    assert qr.resolve() in figs and len(figs - {qr.resolve()}) == 20
+    result = zxingcpp.read_barcode(Image.open(qr))
+    assert result is not None and result.text == SUPPORT_URL, "Support QR does not decode to the intended URL"
+    assert any(tool.get("href") == SUPPORT_URL for tool in config["book"]["sidebar"]["tools"])
+    assert SUPPORT_URL in config["book"]["page-footer"]["right"]
     print(f"PASS: 16 chapters, {num_exercises} complete exercises "
           f"({num_python_problems} Python problems), {num_code} successfully executed "
-          f"Python blocks, 32 notebooks, {len(figs)} figures.")
+          "Python blocks, 32 notebooks, 20 educational figures, and a verified support QR code.")
 
 
 if __name__ == "__main__":

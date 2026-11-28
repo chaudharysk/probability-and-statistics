@@ -13,6 +13,8 @@ they enter the argument.
 
 **Read online:** <https://chaudharysk.github.io/probability-and-statistics/>
 
+If the book helps you, you can [buy me a coffee](https://buymeacoffee.com/appliedai) to support the work behind it. The full textbook remains free to read.
+
 ## Work through the book
 
 Every chapter contains a mathematical development and applications, with

@@ -198,7 +198,21 @@ flowchart TD
 
 ## Practice problems
 
-Download [practice notebook](../labs/16-practice.ipynb) or [worked notebook](../labs/16-solutions.ipynb).
+Work in your browser with Google Colab, or download the notebooks for Jupyter.
+
+:::: {.notebook-actions}
+::: {.notebook-card}
+**Practice notebook**
+
+[Open in Colab](https://colab.research.google.com/github/chaudharysk/probability-and-statistics/blob/main/labs/16-practice.ipynb){.notebook-colab target="_blank" rel="noopener noreferrer" aria-label="Open chapter 16 practice notebook in Google Colab"} [Download .ipynb](../labs/16-practice.ipynb){.notebook-download download="16-practice.ipynb" aria-label="Download chapter 16 practice notebook"}
+:::
+
+::: {.notebook-card}
+**Worked solutions**
+
+[Open in Colab](https://colab.research.google.com/github/chaudharysk/probability-and-statistics/blob/main/labs/16-solutions.ipynb){.notebook-colab target="_blank" rel="noopener noreferrer" aria-label="Open chapter 16 solution notebook in Google Colab"} [Download .ipynb](../labs/16-solutions.ipynb){.notebook-download download="16-solutions.ipynb" aria-label="Download chapter 16 solution notebook"}
+:::
+::::
 
 ### Exercise 1: Projection geometry
 

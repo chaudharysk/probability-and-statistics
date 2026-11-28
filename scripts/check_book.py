@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import sys
 import traceback
+from urllib.parse import urlsplit
 
 import yaml
 from PIL import Image
@@ -80,6 +81,10 @@ def main():
         if re.search(r"\b(?:TODO|TBD|FIXME|PLACEHOLDER)\b", source):
             fail(f"Unfinished text in {name}")
         for ref in re.findall(r"\]\(([^)\n]+\.(?:png|ipynb|qmd))\)", source):
+            if urlsplit(ref).scheme or urlsplit(ref).netloc:
+                # External Colab launch links are checked against the expected
+                # repository paths by check_render.py.
+                continue
             if not (path.parent / ref).is_file():
                 fail(f"Missing linked resource in {name}: {ref}")
             if ref.endswith(".png"):

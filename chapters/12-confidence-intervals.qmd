@@ -192,7 +192,21 @@ Round upward to an integer. If $\sigma$ is unknown, use a justified planning est
 
 ## Practice problems
 
-Download [practice notebook](../labs/12-practice.ipynb) or [worked notebook](../labs/12-solutions.ipynb).
+Work in your browser with Google Colab, or download the notebooks for Jupyter.
+
+:::: {.notebook-actions}
+::: {.notebook-card}
+**Practice notebook**
+
+[Open in Colab](https://colab.research.google.com/github/chaudharysk/probability-and-statistics/blob/main/labs/12-practice.ipynb){.notebook-colab target="_blank" rel="noopener noreferrer" aria-label="Open chapter 12 practice notebook in Google Colab"} [Download .ipynb](../labs/12-practice.ipynb){.notebook-download download="12-practice.ipynb" aria-label="Download chapter 12 practice notebook"}
+:::
+
+::: {.notebook-card}
+**Worked solutions**
+
+[Open in Colab](https://colab.research.google.com/github/chaudharysk/probability-and-statistics/blob/main/labs/12-solutions.ipynb){.notebook-colab target="_blank" rel="noopener noreferrer" aria-label="Open chapter 12 solution notebook in Google Colab"} [Download .ipynb](../labs/12-solutions.ipynb){.notebook-download download="12-solutions.ipynb" aria-label="Download chapter 12 solution notebook"}
+:::
+::::
 
 ### Exercise 1: An exact normal interval
 

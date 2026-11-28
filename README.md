@@ -20,7 +20,10 @@ If the book helps you, you can [buy me a coffee](https://buymeacoffee.com/applie
 Every chapter contains a mathematical development and applications, with
 exercises whose solutions can be expanded only when needed. The companion
 notebooks are complete Jupyter documents; use the practice version to attempt
-the questions and the solutions version to compare your work. All computational
+the questions and the solutions version to compare your work. Each chapter
+includes a direct **Open in Colab** button and a file download for both notebooks,
+and the [notebook index](https://chaudharysk.github.io/probability-and-statistics/appendices/practice-labs.html)
+lists every lab. All computational
 examples use NumPy, SciPy and Matplotlib and run on Python 3.12.
 
 ## Build locally

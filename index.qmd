@@ -60,8 +60,8 @@ first connection between probability and estimation.
 Read with a notebook nearby. Reproduce each derivation before reading the next
 one. For a worked example, change a parameter and predict the answer before
 running the code. Solve the exercises independently, then expand **Show
-Solution**. Use the downloadable [practice and solution notebooks](appendices/practice-labs.qmd)
-if you prefer Jupyter or Google Colab.
+Solution**. Open the [practice and solution notebooks](appendices/practice-labs.qmd)
+directly in Google Colab, or download them for your local Jupyter environment.
 :::
 
 ## Roadmap

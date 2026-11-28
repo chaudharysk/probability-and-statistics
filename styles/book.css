@@ -118,6 +118,79 @@ figcaption {
   max-width: 70ch;
 }
 
+.notebook-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+  margin: .9rem 0 1.5rem;
+}
+
+.notebook-card {
+  padding: .85rem 1rem;
+  border: 1px solid var(--book-rule);
+  border-radius: 8px;
+  background: var(--bs-body-bg);
+}
+
+.notebook-card > p {
+  margin: 0 0 .45rem;
+}
+
+.notebook-card > p:last-child {
+  margin-bottom: 0;
+}
+
+.notebook-card strong {
+  font-weight: 650;
+}
+
+main.content a.notebook-colab {
+  display: inline-block;
+  margin: .15rem .4rem .15rem 0;
+  padding: .36rem .68rem;
+  border: 1px solid var(--book-accent);
+  border-radius: 5px;
+  background: var(--book-accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: .86rem;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+main.content a.notebook-colab:hover,
+main.content a.notebook-colab:focus-visible {
+  background: #174f55;
+  border-color: #174f55;
+  text-decoration: underline;
+}
+
+main.content a.notebook-download {
+  color: var(--book-accent);
+  font-size: .9rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+main.content a.notebook-index-colab {
+  display: inline-block;
+  padding: .03rem .42rem;
+  margin: 0 .28rem .18rem 0;
+  border: 1px solid var(--book-accent);
+  border-radius: 4px;
+  color: var(--book-accent);
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+main.content a.notebook-index-colab:hover,
+main.content a.notebook-index-colab:focus-visible {
+  text-decoration: underline;
+}
+
 #quarto-sidebar a.quarto-navigation-tool[href="https://buymeacoffee.com/appliedai"] {
   color: var(--book-coffee-accent);
 }
@@ -202,6 +275,16 @@ body.quarto-dark {
   --book-coffee-accent: #f5d883;
 }
 
+body.quarto-dark main.content a.notebook-colab {
+  color: #17282c;
+}
+
+body.quarto-dark main.content a.notebook-colab:hover,
+body.quarto-dark main.content a.notebook-colab:focus-visible {
+  background: #abebe7;
+  border-color: #abebe7;
+}
+
 @media (max-width: 767px) {
   main.content {
     font-size: .98rem;
@@ -210,6 +293,10 @@ body.quarto-dark {
 }
 
 @media (max-width: 560px) {
+  .notebook-actions {
+    grid-template-columns: 1fr;
+  }
+
   .book-support-card {
     grid-template-columns: 1fr;
     gap: .9rem;

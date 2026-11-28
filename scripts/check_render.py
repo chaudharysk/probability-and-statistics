@@ -12,6 +12,7 @@ from build_labs import extract_exercises
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "_book"
 SUPPORT_URL = "https://buymeacoffee.com/appliedai"
+COLAB_BASE = "https://colab.research.google.com/github/chaudharysk/probability-and-statistics/blob/main/labs/"
 
 
 class Document(HTMLParser):
@@ -36,6 +37,24 @@ class Document(HTMLParser):
 
     def has_class(self, class_name):
         return any(class_name in a.get("class", "").split() for _, a in self.tags)
+
+
+def check_notebook_actions(doc, number, rel):
+    for kind, label in [("practice", "practice"), ("solutions", "solution")]:
+        filename = f"{number:02d}-{kind}.ipynb"
+        downloads = doc.select("a", href=f"../labs/{filename}")
+        assert downloads and all(a.get("download") == filename for a in downloads), (
+            f"Notebook opens as JSON rather than downloading: {rel}, {filename}"
+        )
+        assert all(a.get("aria-label") == f"Download chapter {number} {label} notebook"
+                   for a in downloads), f"Missing accessible download name: {rel}, {filename}"
+        launch = doc.select("a", href=COLAB_BASE + filename)
+        assert launch and all(a.get("target") == "_blank" for a in launch), (
+            f"Missing direct Colab launch: {rel}, {filename}"
+        )
+        assert all({"noopener", "noreferrer"} <= set(a.get("rel", "").split())
+                   and a.get("aria-label") == f"Open chapter {number} {label} notebook in Google Colab"
+                   for a in launch), f"Incomplete Colab link attributes: {rel}, {filename}"
 
 
 def main():
@@ -95,11 +114,14 @@ def main():
                 r'<span class="menu-text"><span class="chapter-number">'
                 + str(number) + r"</span>", html
             ), f"Incorrect chapter numbering in {rel}"
-            assert f"../labs/{number:02d}-practice.ipynb" in html
-            assert f"../labs/{number:02d}-solutions.ipynb" in html
+            assert doc.has_class("notebook-actions"), f"No notebook controls in {rel}"
+            check_notebook_actions(doc, number, rel)
             if "{mermaid}" in src.read_text():
                 assert doc.has_class("mermaid-js"), f"Unrendered diagram in {rel}"
                 assert "mermaid.min.js" in html, f"Missing Mermaid renderer in {rel}"
+        if src.name == "practice-labs.qmd":
+            for number in range(1, 17):
+                check_notebook_actions(doc, number, rel)
         print(f"Verified {rel}")
 
     search = json.loads((BOOK / "search.json").read_text(encoding="utf-8"))
@@ -146,7 +168,8 @@ def main():
     assert (BOOK / qr).read_bytes() == (ROOT / qr).read_bytes()
     print(f"PASS: {len(pages)} HTML pages, {len(search)} indexed sections, "
           "all internal links, 20 figures, 32 notebooks, MathJax, Mermaid, copy buttons, "
-          "chapter navigation, margin notes, initially collapsed solutions, and the support links and QR.")
+          "chapter navigation, margin notes, initially collapsed solutions, "
+          "all Colab launch and notebook download links, and the support links and QR.")
 
 
 if __name__ == "__main__":

@@ -287,9 +287,21 @@ decreases proportionally to $N^{-1/2}$.
 
 ## Practice problems
 
-Try each problem before revealing its solution. The [Python practice
-notebook](../labs/01-practice.ipynb) and
-[worked notebook](../labs/01-solutions.ipynb) are available as downloads.
+Try each problem before revealing its solution. Work in your browser with Google Colab, or download the notebooks for Jupyter.
+
+:::: {.notebook-actions}
+::: {.notebook-card}
+**Practice notebook**
+
+[Open in Colab](https://colab.research.google.com/github/chaudharysk/probability-and-statistics/blob/main/labs/01-practice.ipynb){.notebook-colab target="_blank" rel="noopener noreferrer" aria-label="Open chapter 1 practice notebook in Google Colab"} [Download .ipynb](../labs/01-practice.ipynb){.notebook-download download="01-practice.ipynb" aria-label="Download chapter 1 practice notebook"}
+:::
+
+::: {.notebook-card}
+**Worked solutions**
+
+[Open in Colab](https://colab.research.google.com/github/chaudharysk/probability-and-statistics/blob/main/labs/01-solutions.ipynb){.notebook-colab target="_blank" rel="noopener noreferrer" aria-label="Open chapter 1 solution notebook in Google Colab"} [Download .ipynb](../labs/01-solutions.ipynb){.notebook-download download="01-solutions.ipynb" aria-label="Download chapter 1 solution notebook"}
+:::
+::::
 
 ### Exercise 1: Two workshop sessions
 

@@ -176,7 +176,21 @@ plt.show()
 
 ## Practice problems
 
-Download [practice notebook](../labs/10-practice.ipynb) or [worked notebook](../labs/10-solutions.ipynb).
+Work in your browser with Google Colab, or download the notebooks for Jupyter.
+
+:::: {.notebook-actions}
+::: {.notebook-card}
+**Practice notebook**
+
+[Open in Colab](https://colab.research.google.com/github/chaudharysk/probability-and-statistics/blob/main/labs/10-practice.ipynb){.notebook-colab target="_blank" rel="noopener noreferrer" aria-label="Open chapter 10 practice notebook in Google Colab"} [Download .ipynb](../labs/10-practice.ipynb){.notebook-download download="10-practice.ipynb" aria-label="Download chapter 10 practice notebook"}
+:::
+
+::: {.notebook-card}
+**Worked solutions**
+
+[Open in Colab](https://colab.research.google.com/github/chaudharysk/probability-and-statistics/blob/main/labs/10-solutions.ipynb){.notebook-colab target="_blank" rel="noopener noreferrer" aria-label="Open chapter 10 solution notebook in Google Colab"} [Download .ipynb](../labs/10-solutions.ipynb){.notebook-download download="10-solutions.ipynb" aria-label="Download chapter 10 solution notebook"}
+:::
+::::
 
 ### Exercise 1: Distinguish two sources of variation
 

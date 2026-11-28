@@ -4,7 +4,9 @@ The experiments in this book use NumPy for arrays and random draws, SciPy for di
 
 ## Running the examples
 
-The easiest option is to download a [chapter practice notebook](practice-labs.qmd) and upload it to Google Colab or open it locally in JupyterLab. Every notebook uses the standard Python 3 kernel. Colab typically includes NumPy, SciPy and Matplotlib already.
+The easiest option is to choose **Open in Colab** from any chapter's practice section, or use the [complete notebook list](practice-labs.qmd). The notebook opens directly from GitHub in Google Colab, with no local installation or upload needed. Sign in if prompted, choose **File > Save a copy in Drive** to save your progress, connect a runtime, and run the cells. Colab typically includes NumPy, SciPy and Matplotlib already.
+
+If you prefer JupyterLab, choose **Download .ipynb** and open the saved file locally. Every notebook uses the standard Python 3 kernel.
 
 For a local setup, install Python 3.11 or 3.12, then run in a terminal:
 

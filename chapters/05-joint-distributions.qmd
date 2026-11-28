@@ -303,8 +303,21 @@ assert abs(np.corrcoef(x,y)[0,1]-.5)<.02
 
 ## Practice problems
 
-Download the [practice notebook](../labs/05-practice.ipynb) or
-[worked notebook](../labs/05-solutions.ipynb).
+Work in your browser with Google Colab, or download the notebooks for Jupyter.
+
+:::: {.notebook-actions}
+::: {.notebook-card}
+**Practice notebook**
+
+[Open in Colab](https://colab.research.google.com/github/chaudharysk/probability-and-statistics/blob/main/labs/05-practice.ipynb){.notebook-colab target="_blank" rel="noopener noreferrer" aria-label="Open chapter 5 practice notebook in Google Colab"} [Download .ipynb](../labs/05-practice.ipynb){.notebook-download download="05-practice.ipynb" aria-label="Download chapter 5 practice notebook"}
+:::
+
+::: {.notebook-card}
+**Worked solutions**
+
+[Open in Colab](https://colab.research.google.com/github/chaudharysk/probability-and-statistics/blob/main/labs/05-solutions.ipynb){.notebook-colab target="_blank" rel="noopener noreferrer" aria-label="Open chapter 5 solution notebook in Google Colab"} [Download .ipynb](../labs/05-solutions.ipynb){.notebook-download download="05-solutions.ipynb" aria-label="Download chapter 5 solution notebook"}
+:::
+::::
 
 ### Exercise 1: The queue-state table
 

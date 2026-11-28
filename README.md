@@ -48,11 +48,22 @@ typesetting, previous/next chapter navigation and collapsible callouts.
 
 The workflow at .github/workflows/publish.yml runs the checks and renders the
 book on every push to main (and on manual dispatch). Quarto publishes the
-rendered _book directory to gh-pages. In GitHub's Settings > Pages, select
-**Deploy from a branch**, then **gh-pages**, **/(root)**, if GitHub has not
-already configured the source automatically. The initial run creates the
-gh-pages branch. The workflow requires the repository's Actions permissions to
-allow the explicitly declared contents: write permission.
+rendered _book directory to gh-pages. This repository's publishing branch is
+already initialized, and GitHub Pages serves it from the root of gh-pages.
+
+If you reuse this project in a completely new repository, initialize the
+gh-pages branch once before running the workflow. With a GitHub remote and
+write access, run the following from the project root:
+
+~~~bash
+quarto publish gh-pages
+~~~
+
+Alternatively, initialize a dedicated gh-pages branch containing a .nojekyll
+file and let the workflow populate it. In GitHub's Settings > Pages, select
+**Deploy from a branch**, then **gh-pages**, **/(root)**, if the source has not
+been configured automatically. The workflow requires the repository's Actions
+permissions to allow its explicitly declared contents: write permission.
 
 ## Source organization
 

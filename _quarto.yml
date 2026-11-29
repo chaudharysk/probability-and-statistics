@@ -26,6 +26,9 @@ book:
     border: true
     collapse-level: 2
     tools:
+      - icon: file-earmark-pdf
+        text: "PDF edition and free sample"
+        href: index.qmd#pdf-edition
       - icon: cup-hot
         text: "Buy me a coffee"
         href: https://buymeacoffee.com/appliedai

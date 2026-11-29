@@ -118,6 +118,123 @@ figcaption {
   max-width: 70ch;
 }
 
+/* PDF purchase and sample on the welcome page. */
+#pdf-edition {
+  scroll-margin-top: 4rem;
+}
+
+main.content #pdf-edition > h2 {
+  margin-top: 1.65rem;
+  padding-top: 0;
+}
+
+.pdf-edition-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: .85rem;
+  margin: .9rem 0 1.7rem;
+}
+
+.pdf-edition-card {
+  min-width: 0;
+  padding: clamp(.9rem, 2.1vw, 1.2rem);
+  border: 1px solid var(--book-rule);
+  border-radius: 12px;
+}
+
+main.content .pdf-edition-card h3 {
+  margin: 0 0 .48rem;
+  font-size: 1.17rem;
+  line-height: 1.24;
+}
+
+.pdf-edition-card p {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+
+.pdf-edition-purchase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(4.25rem, 27%, 6.75rem);
+  align-items: center;
+  gap: .9rem;
+  color: #fcf7ee;
+  background: #102833;
+  border-color: #294955;
+}
+
+.pdf-edition-purchase p {
+  color: #dce9e6;
+}
+
+.pdf-edition-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #52717a;
+  border-radius: 5px;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .22);
+}
+
+.pdf-edition-sample {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .9rem;
+  background: var(--bs-tertiary-bg, var(--bs-body-bg));
+}
+
+.pdf-edition-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .42rem .8rem;
+}
+
+main.content a.pdf-edition-buy,
+main.content a.pdf-edition-view {
+  display: inline-block;
+  padding: .48rem .7rem;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: .88rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+main.content a.pdf-edition-buy {
+  margin-top: .78rem;
+  background: #b9e6d5;
+  border-color: #b9e6d5;
+  color: #143c37;
+}
+
+main.content a.pdf-edition-view,
+main.content a.pdf-edition-download {
+  color: var(--book-accent);
+}
+
+main.content a.pdf-edition-download {
+  font-size: .88rem;
+  font-weight: 610;
+}
+
+main.content .pdf-edition-card a:hover {
+  text-decoration: underline;
+}
+
+main.content .pdf-edition-card a:focus-visible {
+  outline: 2px solid var(--book-accent);
+  outline-offset: 3px;
+}
+
+main.content .pdf-edition-purchase a:focus-visible {
+  outline-color: #b9e6d5;
+}
+
 .notebook-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

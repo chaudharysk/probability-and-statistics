@@ -11,6 +11,31 @@ This book builds the mathematics linking the two and makes the connection
 concrete with Python.
 :::
 
+## PDF edition {#pdf-edition .unnumbered}
+
+```{=html}
+<div class="pdf-edition-options">
+  <section class="pdf-edition-card pdf-edition-purchase" aria-labelledby="full-pdf-edition">
+    <div>
+      <h3 id="full-pdf-edition">Full PDF edition</h3>
+      <p>All 16 chapters, three appendices, and 94 worked solutions in one downloadable PDF.</p>
+      <a class="pdf-edition-buy" href="https://buymeacoffee.com/appliedai/e/604128" target="_blank" rel="noopener noreferrer">Buy the full PDF</a>
+    </div>
+    <img class="pdf-edition-cover" src="assets/pdf-edition-cover.webp" width="420" height="600" alt="Navy book cover with mint and copper probability curves" decoding="async">
+  </section>
+  <section class="pdf-edition-card pdf-edition-sample" aria-labelledby="free-pdf-sample">
+    <div>
+      <h3 id="free-pdf-sample">Free Chapter 1 sample</h3>
+      <p>Read the introduction and the complete chapter on probability spaces, with exercises and worked solutions.</p>
+    </div>
+    <div class="pdf-edition-actions">
+      <a class="pdf-edition-view" href="assets/probability-and-statistics-sample.pdf" type="application/pdf" target="_blank" rel="noopener">View sample</a>
+      <a class="pdf-edition-download" href="assets/probability-and-statistics-sample.pdf" download="probability-and-statistics-sample.pdf">Download sample</a>
+    </div>
+  </section>
+</div>
+```
+
 ![A population probability density and a simulated sample. The smooth curve is a model; the histogram is a finite collection of observations.](assets/00-model-and-data.png){fig-alt="Histogram of sampled data overlaid with a theoretical normal probability density."}
 
 ## Who this book is for

@@ -39,6 +39,20 @@ class Document(HTMLParser):
         return any(class_name in a.get("class", "").split() for _, a in self.tags)
 
 
+def check_pdf_edition(doc):
+    purchase_url = "https://buymeacoffee.com/appliedai/e/604128"
+    sample_pdf = Path("assets/probability-and-statistics-sample.pdf")
+    assert "pdf-edition" in doc.ids and doc.has_class("pdf-edition-purchase")
+    assert doc.has_class("pdf-edition-sample"), "Missing separate PDF sample card"
+    purchase = doc.select("a", href=purchase_url)
+    assert any("pdf-edition-buy" in a.get("class", "").split() for a in purchase)
+    sample_links = doc.select("a", href=sample_pdf.as_posix())
+    assert any(a.get("target") == "_blank" and "download" not in a for a in sample_links)
+    assert any(a.get("download") == sample_pdf.name for a in sample_links)
+    source = (ROOT / sample_pdf).read_bytes()
+    assert source.startswith(b"%PDF-") and (BOOK / sample_pdf).read_bytes() == source
+
+
 def check_notebook_actions(doc, number, rel):
     for kind, label in [("practice", "practice"), ("solutions", "solution")]:
         filename = f"{number:02d}-{kind}.ipynb"
@@ -81,6 +95,7 @@ def main():
         assert any("book-support-footer" in a.get("class", "").split()
                    for a in support_links), f"Missing footer support link in {rel}"
         if src.name == "index.qmd":
+            check_pdf_edition(doc)
             assert doc.has_class("book-support-card")
             assert any("book-support-button" in a.get("class", "").split()
                        for a in support_links), "Missing homepage support button"
